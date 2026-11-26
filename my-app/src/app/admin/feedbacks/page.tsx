@@ -28,7 +28,10 @@ const FeedbackListPage = () => {
                 setServerError({status:res.status, message:res.error})
                 return
             } catch (error) {
-                console.log(error)
+                setServerError({
+                    status: 0,
+                    message: "No se pudo conectar con el servidor. Intentá nuevamente."
+                })
             } finally {
                 setLoading(false)
                 return

@@ -21,4 +21,13 @@ export const usersApi = {
         return await handleResponse(res)
     },
 
+    getAccounts: async () => {
+        const res = await fetch(url, {
+            method: 'GET',
+            credentials:'include'
+        })
+
+        return await handleResponse(res)
+    }
+
 }

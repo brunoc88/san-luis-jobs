@@ -86,7 +86,10 @@ const FeedBackPanel = ({ feedbacks, setFeedbacks, hasNextPage, setHasNextPage, s
     const reloadFeedbacks = async (currentPage: number) => {
         const res = await feedbackApi.getAllFeedbacks(currentPage)
 
-        if (!res.ok) return
+        if (!res.ok) {
+            setServerError({status:res.status, message:res.error})
+            return
+        }
 
         if (res.data.feedbacks.length === 0 && currentPage > 1) {
             await reloadFeedbacks(currentPage - 1)

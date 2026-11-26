@@ -103,7 +103,12 @@ const ComplaintPanel = ({
   const reloadComplaints = async (currentPage: number) => {
     const res = await complaintsApi.getAllActiveComplaints(currentPage)
 
-    if (!res.ok) return
+    if (!res.ok) {
+      setServerError({status:res.status, message:res.error})
+      return
+    }
+      
+    
 
     if (res.data.complaints.length === 0 && currentPage > 1) {
       await reloadComplaints(currentPage - 1)
