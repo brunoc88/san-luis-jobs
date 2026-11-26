@@ -51,7 +51,7 @@ const ComplaintListPage = () => {
                         <h1 className={styles.title}>Lista de quejas</h1>
                         <div>
                             {empty ? (
-                                <p>No hay quejas disponibles</p>
+                                <p className={styles.empty}>No hay quejas disponibles</p>
                             ) : (
                                 <ComplaintPanel
                                     dataDB={complaints}
@@ -59,6 +59,7 @@ const ComplaintListPage = () => {
                                     setComplaints={setComplaints}
                                     setHasNextPage={setHasNextPage}
                                     setServerError={setServerError}
+                                    serverError={serverError}
                                 />
                             )}
                         </div>

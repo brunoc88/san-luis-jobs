@@ -25,7 +25,7 @@ export const POST = async (req: Request) => {
 
         if (!allowedByUserId) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }
@@ -66,7 +66,7 @@ export const GET = async (req: NextRequest) => {
 
         if (!allowedByUserId) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }

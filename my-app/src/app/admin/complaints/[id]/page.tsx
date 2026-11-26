@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { useSession } from "next-auth/react"
 import AdminOnly from "@/components/auth/AdminOnly"
-import Description from "@/components/auth/admin/Description"
+import ComplaintDescription from "@/components/auth/admin/ComplaintDescription"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 
 const ComplaintInfoPage = () => {
@@ -26,7 +26,7 @@ const ComplaintInfoPage = () => {
     if (status === 'loading') return <p>Cargando...</p>
     return (
         <AdminOnly>
-            <Description
+            <ComplaintDescription
                 id={complaintId}
             />
         </AdminOnly>

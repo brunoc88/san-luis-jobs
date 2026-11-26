@@ -21,7 +21,7 @@ const reason: any = {
     OTHER: 'Otro'
 }
 
-const Description = ({ id }: DescriptonProps) => {
+const ComplaintDescription = ({ id }: DescriptonProps) => {
     const [loading, setLoading] = useState<boolean>(true)
     const [serverError, setServerError] = useState<{ status: number, message: string }>()
     const [data, setData] = useState<ComplaintInfo>()
@@ -121,4 +121,4 @@ const Description = ({ id }: DescriptonProps) => {
     )
 }
 
-export default Description
+export default ComplaintDescription

@@ -4,6 +4,7 @@ import { Complaints } from "@/types/complaint/complaint.types"
 import { Dispatch, SetStateAction, useState } from "react"
 import { useSession } from "next-auth/react"
 import { useRouter } from 'next/navigation'
+import ServerErrorPage from '@/components/common/ServerErrorPage'
 
 type ComplaintPanelProps = {
   
@@ -12,6 +13,7 @@ type ComplaintPanelProps = {
   setComplaints: Dispatch<SetStateAction<Complaints[]>>
   setHasNextPage: Dispatch<SetStateAction<boolean>>
   setServerError: Dispatch<SetStateAction<{ status: number, message: string } | undefined>>
+  serverError:{status: number, message: string} | undefined
 }
 
 type Action = 'more' | 'less'
@@ -31,7 +33,8 @@ const ComplaintPanel = ({
   hasNextPage,
   setComplaints,
   setHasNextPage,
-  setServerError
+  setServerError,
+  serverError
 }: ComplaintPanelProps) => {
   const [page, setPage] = useState<number>(1)
   const [loadingPage, setLoadingPage] = useState<boolean>(false)
@@ -51,7 +54,10 @@ const ComplaintPanel = ({
         setComplaints(res.data.complaints)
         setHasNextPage(res.data.hasNextPage)
         setPage(nextPage)
+        return
       }
+      setServerError({status:res.status, message:res.error})
+      return
     } catch (error) {
       setServerError({
         status: 0,
@@ -85,6 +91,7 @@ const ComplaintPanel = ({
       }
 
       setDeleteError(res.error)
+      return
     } catch (error) {
       setServerError({
         status: 0,
@@ -107,6 +114,8 @@ const ComplaintPanel = ({
     setHasNextPage(res.data.hasNextPage)
     setPage(currentPage)
   }
+
+  if(serverError) return <ServerErrorPage message={serverError.message}/>
 
   if (data) return (
     <div>

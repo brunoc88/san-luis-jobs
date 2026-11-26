@@ -1,19 +1,11 @@
 Objetivos
           
         ADMIN PANEL:
-            FEEDBACK 
-                -LIST:
-                    UX
-                    errores
-                    css
-                    elimiar
-                    ver
-            ID
-                 UX
-                    errores
-                    css
-                    elimiar
-                    ver
+        FRONT:
+           -Listado de cuentas
+           -Listado de cuentas suspendidas
+           -AUDITORIA de suspension de usuario
+    
         DESPUES:
 
             NAVBAR:    
@@ -36,14 +28,15 @@ Objetivos
         - PENDIENTES:
 
         JOBS:
-            INDEX: 
-                POSIBLEMENTE PONER BUSCADOR EN EL SELECT DE LOCACION(YA QUE SON MUCHAS)
+            
             ID:
         
             - UX:
                 -INFO:
                     -FALTA:
                         - AGRAR DIRECCIONAMIENTO A PERFIL DE USUARIO
+      
+
          - USER
         /CONFIG:
         RATE LIMIT
