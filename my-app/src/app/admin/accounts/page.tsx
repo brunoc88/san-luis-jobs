@@ -1,11 +1,12 @@
 'use client'
 
-import AccountsPanel from "@/components/auth/admin/AccountsPanel"
+import AccountsPanel from "@/components/auth/admin/accounts/AccountsPanel"
 import AdminOnly from "@/components/auth/AdminOnly"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import { usersApi } from "@/lib/api/users/users"
 import { Account } from "@/types/user/user.info.type"
 import { useEffect, useState } from "react"
+import styles from './AccountListPage.module.css'
 
 const AccountsListPage = () => {
     const [loading, setLoading] = useState<boolean>(true)
@@ -48,13 +49,17 @@ const AccountsListPage = () => {
                     <p>Cargando...</p>
                 ) : (
                     <div>
-                        <h1>Listado de cuentas</h1>
+                        <h1 className={styles.title}>Listado de cuentas</h1>
                         {empty ? (
-                            <p>No hay cuentas registradas</p>
+                            <p className={styles.empty}>No hay cuentas registradas</p>
                         ) : (
                             <AccountsPanel
                                 accounts={accounts}
+                                setAccounts={setAccounts}
                                 hasNextPage={hasNextPage}
+                                setHasNextPage={setHasNextPage}
+                                setServerError={setServerError}
+
                             />
                         )}
                     </div>

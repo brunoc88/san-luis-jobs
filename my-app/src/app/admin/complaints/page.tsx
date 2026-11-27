@@ -6,7 +6,7 @@ import { Complaints } from "@/types/complaint/complaint.types"
 import { useEffect, useState } from "react"
 import styles from './ComplaintListPage.module.css'
 import ServerErrorPage from "@/components/common/ServerErrorPage"
-import ComplaintPanel from "@/components/auth/admin/ComplaintPanel"
+import ComplaintPanel from "@/components/auth/admin/complaints/ComplaintPanel"
 
 const ComplaintListPage = () => {
     const [loading, setLoading] = useState<boolean>(true)

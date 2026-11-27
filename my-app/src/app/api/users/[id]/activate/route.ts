@@ -7,7 +7,7 @@ import { adminService } from "@/services/admin.service"
 import { mailService } from "@/services/mail.service"
 import { NextResponse } from "next/server"
 
-export const PATCH = async ({ params }: { params: Promise<{ id: string }> }) => {
+export const PATCH = async (req:Request, { params }: { params: Promise<{ id: string }> }) => {
     try {
         const userId = await requireSession()
 
@@ -22,7 +22,7 @@ export const PATCH = async ({ params }: { params: Promise<{ id: string }> }) => 
 
         if (!allowedByUserId) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }
@@ -37,7 +37,7 @@ export const PATCH = async ({ params }: { params: Promise<{ id: string }> }) => 
 
         if (!allowedByEmail) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }

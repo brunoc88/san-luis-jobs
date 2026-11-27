@@ -4,7 +4,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useEffect } from "react"
 import { useSession } from "next-auth/react"
 import AdminOnly from "@/components/auth/AdminOnly"
-import ComplaintDescription from "@/components/auth/admin/ComplaintDescription"
+import ComplaintDescription from "@/components/auth/admin/complaints/ComplaintDescription"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 
 const ComplaintInfoPage = () => {

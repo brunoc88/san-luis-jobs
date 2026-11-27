@@ -1,6 +1,6 @@
 'use client'
 
-import FeedBackPanel from "@/components/auth/admin/FeedbackPanel"
+import FeedBackPanel from "@/components/auth/admin/feedbacks/FeedbackPanel"
 import AdminOnly from "@/components/auth/AdminOnly"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import { feedbackApi } from "@/lib/api/feebacks/feebacks"

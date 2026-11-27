@@ -1,6 +1,6 @@
 'use client'
 
-import FeedbackDescription from "@/components/auth/admin/FeedbackDescription"
+import FeedbackDescription from "@/components/auth/admin/feedbacks/FeedbackDescription"
 import AdminOnly from "@/components/auth/AdminOnly"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import { useSession } from "next-auth/react"

@@ -21,13 +21,38 @@ export const usersApi = {
         return await handleResponse(res)
     },
 
-    getAccounts: async () => {
-        const res = await fetch(url, {
+    getAccounts: async (page?: number, search?: string) => {
+        const params = new URLSearchParams()
+
+        params.set('page', String(page ?? 1))
+
+        if (search?.trim()) {
+            params.set('search', search.trim())
+        }
+
+        const res = await fetch(`${url}?${params.toString()}`, {
             method: 'GET',
-            credentials:'include'
+            credentials: 'include'
         })
 
         return await handleResponse(res)
-    }
+    },
 
+    toggleRole: async (id: number) => {
+        const res = await fetch(`${url}/${id}/give-role`, {
+            method: 'PATCH',
+            credentials: 'include'
+        })
+
+        return await handleResponse(res)
+    },
+
+    activateAccount: async (id: number) => {
+        const res = await fetch(`${url}/${id}/activate`, {
+            method: 'PATCH',
+            credentials: 'include'
+        })
+
+        return await handleResponse(res)
+    },
 }

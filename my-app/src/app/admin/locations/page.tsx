@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-import LocationsPanel from "@/components/auth/admin/LocationsPanel"
+import LocationsPanel from "@/components/auth/admin/locations/LocationsPanel"
 import AdminOnly from "@/components/auth/AdminOnly"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import { locationApi } from "@/lib/api/location/location"
