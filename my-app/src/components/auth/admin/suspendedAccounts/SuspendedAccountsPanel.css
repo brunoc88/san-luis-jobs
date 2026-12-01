@@ -1,0 +1,284 @@
+
+.suspended-panel {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    margin: 28px auto 32px;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.suspended-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.suspended-header h1 {
+    margin: 0;
+    color: #666;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.suspended-header p {
+    margin: 8px 0 0;
+    color: #777777;
+    font-size: 14px;
+}
+
+/* Search */
+
+.suspended-search {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.suspended-search input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    color: #222222;
+    font-size: 14px;
+    background-color: #ffffff;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.suspended-search input::placeholder {
+    color: #999999;
+}
+
+.suspended-search input:focus {
+    border-color: #777777;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Account list */
+
+.suspended-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.suspended-account {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px;
+    background-color: #fafafa;
+    border: 1px solid #e2e2e2;
+    border-radius: 10px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.suspended-account:hover {
+    background-color: #f5f5f5;
+    border-color: #cccccc;
+}
+
+/* User information */
+
+.suspended-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.suspended-user img {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid #d6d6d6;
+    border-radius: 50%;
+    background-color: #eeeeee;
+}
+
+.suspended-user-info {
+    min-width: 0;
+}
+
+.suspended-user-info h2 {
+    margin: 0 0 5px;
+    color: #222222;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.suspended-user-info p {
+    margin: 0;
+    color: #777777;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Actions */
+
+.suspended-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.suspended-actions button {
+    min-width: 85px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.suspended-activate {
+    color: #287747;
+    background-color: #e8f4ec;
+    border-color: #c9e5d2 !important;
+}
+
+.suspended-activate:hover:not(:disabled) {
+    background-color: #d8ecdf;
+}
+
+.suspended-view {
+    color: #333333;
+    background-color: #eeeeee;
+    border-color: #d6d6d6 !important;
+}
+
+.suspended-view:hover:not(:disabled) {
+    background-color: #e2e2e2;
+}
+
+.suspended-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Feedback */
+
+.suspended-feedback {
+    padding: 32px 16px;
+    color: #777777;
+    font-size: 14px;
+    text-align: center;
+    background-color: #fafafa;
+    border: 1px dashed #d6d6d6;
+    border-radius: 8px;
+}
+
+/* Pagination */
+
+.suspended-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.suspended-pagination span {
+    color: #555555;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.suspended-pagination button {
+    min-width: 100px;
+    padding: 9px 16px;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #ffffff;
+    border: 1px solid #d6d6d6;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.suspended-pagination button:hover:not(:disabled) {
+    background-color: #f0f0f0;
+    border-color: #aaaaaa;
+}
+
+.suspended-pagination button:disabled {
+    color: #aaaaaa;
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+    .suspended-panel {
+        width: calc(100% - 24px);
+        margin: 20px auto 28px;
+        padding: 20px 14px;
+    }
+
+    .suspended-header {
+        margin-bottom: 22px;
+    }
+
+    .suspended-header h1 {
+        font-size: 21px;
+    }
+
+    .suspended-account {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        padding: 15px;
+    }
+
+    .suspended-user {
+        width: 100%;
+    }
+
+    .suspended-actions {
+        width: 100%;
+    }
+
+    .suspended-actions button {
+        flex: 1;
+    }
+
+    .suspended-pagination {
+        gap: 10px;
+    }
+
+    .suspended-pagination button {
+        min-width: 0;
+        padding: 9px 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .suspended-user img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .suspended-user-info h2 {
+        font-size: 14px;
+    }
+
+    .suspended-user-info p {
+        font-size: 12px;
+    }
+}

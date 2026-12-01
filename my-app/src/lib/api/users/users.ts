@@ -55,4 +55,30 @@ export const usersApi = {
 
         return await handleResponse(res)
     },
+
+    getSuspendedAccounts: async (page?: number, search?: string) => {
+        const params = new URLSearchParams()
+
+        params.set('page', String(page ?? 1))
+
+        if (search?.trim()) {
+            params.set('search', search.trim())
+        }
+
+        const res = await fetch(`${url}/suspended?${params.toString()}`, {
+            method: 'GET',
+            credentials: 'include'
+        })
+
+        return await handleResponse(res)
+    },
+
+    activateSuspendedAccount: async (id: number) => {
+        const res = await fetch(`${url}/${id}/suspended`, {
+            method: 'PATCH',
+            credentials: 'include'
+        })
+
+        return await handleResponse(res)
+    },
 }

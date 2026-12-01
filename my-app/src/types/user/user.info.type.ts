@@ -17,3 +17,10 @@ export type Account = {
     isActive:boolean
     role: UserRole
 }
+
+export type SuspendeAccount = {
+    id:number
+    username:string
+    email:string
+    pic:string
+}
