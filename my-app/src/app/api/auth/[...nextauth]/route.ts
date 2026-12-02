@@ -84,7 +84,7 @@ export const authOptions: AuthOptions = {
                 password: "",
                 role: "common",
                 isActive: true,
-                pic: user.image ?? "/default-avatar.png" // revisar
+                pic: "/default-avatar.png" 
               }
             })
           }

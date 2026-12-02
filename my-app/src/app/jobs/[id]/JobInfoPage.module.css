@@ -180,6 +180,11 @@
 
     padding: 30px 20px;
 }
+
+.jobLink {
+    text-decoration: none;
+    color: inherit;
+}
 /* MOBILE */
 
 @media (max-width: 768px) {

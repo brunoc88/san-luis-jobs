@@ -14,6 +14,7 @@ import { UserRole } from "@prisma/client"
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import ReportJobForm from "@/components/job/report/ReportJobForm"
 import JobSuspend from "@/components/job/suspend/JobSuspend"
+import Link from "next/link"
 
 const JobInfoPage = () => {
 
@@ -102,19 +103,21 @@ const JobInfoPage = () => {
 
                 {/* Autor info */}
                 <div className={styles.topSection}>
-                    <div className={styles.author}>
-                        {job.author.pic ? (
-                            <img
-                                className={styles.avatar}
-                                src={job.author.pic}
-                                alt="Foto de perfil"
-                            />
-                        ) : (
-                            <div className={styles.avatarPlaceholder} />
-                        )}
+                    <Link className={styles.jobLink} href={`/user/${job.author.username}`}>
+                        <div className={styles.author}>
+                            {job.author.pic ? (
+                                <img
+                                    className={styles.avatar}
+                                    src={job.author.pic}
+                                    alt="Foto de perfil"
+                                />
+                            ) : (
+                                <div className={styles.avatarPlaceholder} />
+                            )}
 
-                        <span>{job.author.username}</span>
-                    </div>
+                            <span>{job.author.username}</span>
+                        </div>
+                    </Link>
                 </div>
 
                 {/* Título y operaciones */}

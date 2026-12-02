@@ -5,7 +5,7 @@ import { rateLimiter } from "@/lib/rate-limit/rateLimiter"
 import { userService } from "@/services/user.service"
 import { NextRequest, NextResponse } from "next/server"
 
-export const GET = async ({ params }: { params: Promise<{ username: string }> }
+export const GET = async (req:Request, { params }: { params: Promise<{ username: string }> }
 ) => {
     try {
         const userId = await requireSession()
@@ -20,7 +20,7 @@ export const GET = async ({ params }: { params: Promise<{ username: string }> }
 
         if (!allowedByUserId) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }
