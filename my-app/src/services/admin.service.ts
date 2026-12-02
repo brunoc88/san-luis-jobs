@@ -92,7 +92,8 @@ export const adminService = {
         }
 
         const audit = await adminRepo.findUserAuditById(suspendedUserData.id)
-
+        if(!audit || audit.length === 0) throw new NotFoundError('No se encontraron auditorias')
+        
         return audit.map(a => ({
             id: a.id,
             jobInfo: {
