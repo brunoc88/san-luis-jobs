@@ -102,7 +102,7 @@ const SuspendedAccountsPanel = ({
 
     const handleActivateSuspendAccount = async (id: number) => {
         try {
-            const confirmed = window.confirm('Seguro que desea activar esta cuenta?')
+            const confirmed = window.confirm('Seguro que desea levantar la suspensión de esta cuenta?')
             if (!confirmed) return
             const res = await usersApi.activateSuspendedAccount(id)
             if (res.ok) {
@@ -179,13 +179,13 @@ const SuspendedAccountsPanel = ({
                                     className="suspended-activate"
                                     onClick={() => handleActivateSuspendAccount(account.id)}
                                 >
-                                    Activar
+                                    Levantar suspensión 
                                 </button>
 
                                 <button
                                     type="button"
                                     className="suspended-view"
-
+                                    onClick={()=> router.push(`/admin/suspended-accounts/${account.id}`)}
                                 >
                                     Ver
                                 </button>

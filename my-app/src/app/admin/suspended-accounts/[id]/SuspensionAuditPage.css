@@ -1,0 +1,203 @@
+.audit-page {
+    width: 100%;
+    padding: 28px 16px 36px;
+    box-sizing: border-box;
+}
+
+.audit-panel {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #d6d6d6;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.audit-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.audit-header h1 {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.audit-header p {
+    margin: 0 0 6px;
+    color: #444;
+    font-size: 19px;
+}
+
+.audit-header span {
+    color: #888;
+    font-size: 15px;
+}
+
+.audit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.audit-card {
+    padding: 18px 20px;
+    background-color: #f5f5f5;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+}
+
+.audit-card-header {
+    margin-bottom: 12px;
+}
+
+.audit-card-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.audit-status {
+    display: none;
+}
+
+.audit-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.audit-job,
+.audit-suspension {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.audit-job h3,
+.audit-suspension h3 {
+    margin: 0 0 3px;
+    color: #666;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.audit-job h4 {
+    margin: 0;
+    color: #333;
+    font-size: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.audit-job p,
+.audit-suspension p {
+    margin: 0;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.audit-job span,
+.audit-suspension span {
+    color: #777;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.audit-suspension {
+    padding-top: 12px;
+    border-top: 1px solid #dedede;
+}
+
+.audit-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.audit-actions button {
+    min-height: 40px;
+    padding: 9px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.audit-reactivate {
+    color: #28633b;
+    background-color: #e7f3eb;
+    border-color: #c9e2d0 !important;
+}
+
+.audit-reactivate:hover {
+    background-color: #d8ecdf;
+}
+
+.audit-back {
+    color: #555;
+    background-color: #eee;
+    border-color: #d6d6d6 !important;
+}
+
+.audit-back:hover {
+    background-color: #e2e2e2;
+}
+
+/* Móvil */
+@media (max-width: 600px) {
+    .audit-page {
+        padding: 20px 12px 28px;
+    }
+
+    .audit-panel {
+        padding: 20px 13px;
+    }
+
+    .audit-header h1 {
+        font-size: 25px;
+    }
+
+    .audit-card {
+        padding: 15px 13px;
+    }
+
+    .audit-card-header h2 {
+        font-size: 19px;
+    }
+
+    .audit-job h4 {
+        font-size: 18px;
+    }
+
+    .audit-job p,
+    .audit-suspension p {
+        font-size: 15px;
+    }
+
+    .audit-job span,
+    .audit-suspension span {
+        font-size: 14px;
+    }
+
+    .audit-actions {
+        flex-direction: column;
+    }
+
+    .audit-actions button {
+        width: 100%;
+    }
+}

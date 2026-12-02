@@ -1,9 +1,5 @@
 Objetivos
           
-        ADMIN PANEL:
-        FRONT:
-           -Listado de cuentas suspendidas
-           -AUDITORIA de suspension de usuario
     
         DESPUES:
 

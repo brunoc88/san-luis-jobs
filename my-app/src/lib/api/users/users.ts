@@ -81,4 +81,13 @@ export const usersApi = {
 
         return await handleResponse(res)
     },
+
+    getAudit:async (id:number) => {
+        const res = await fetch(`${url}/${id}/suspension-audit`, {
+            method:'GET',
+            credentials:'include'
+        })
+
+        return await handleResponse(res)
+    }
 }

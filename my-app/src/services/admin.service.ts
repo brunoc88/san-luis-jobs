@@ -94,6 +94,7 @@ export const adminService = {
         const audit = await adminRepo.findUserAuditById(suspendedUserData.id)
 
         return audit.map(a => ({
+            id: a.id,
             jobInfo: {
                 title: a.job.title,
                 description: a.job.description,
