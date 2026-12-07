@@ -118,5 +118,14 @@ export const jobsApi = {
         )
 
         return await handleResponse(res)
-    }
+    },
+
+    unSaveJob: async (id: number) => {
+        const res = await fetch(`${url}/${id}/save`, {
+            method: 'DELETE',
+            credentials: "include"
+        })
+
+        return await handleResponse(res)
+    },
 }

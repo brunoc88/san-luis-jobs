@@ -6,6 +6,7 @@ import { $Enums } from "@prisma/client"
 import Link from "next/link"
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import styles from "./UserSavedJobsList.module.css"
+import { jobsApi } from "@/lib/api/jobs/jobs"
 
 type SavedJob = {
     id: number
@@ -31,6 +32,7 @@ const UserSavedJobsList = ({
     const [page, setPage] = useState(1)
     const [hasNextPage, setHasNextPage] = useState(false)
     const [empty, setEmpty] = useState(false)
+    const [wait, setWait] = useState<boolean>(false)
 
     const jobState = {
         active: "Activa",
@@ -53,7 +55,7 @@ const UserSavedJobsList = ({
                     setEmpty(res.data.savedJobsInfo.jobs.length === 0)
                     return
                 }
-                setServerError({status:res.status, message:res.error})
+                setServerError({ status: res.status, message: res.error })
             } catch (error) {
                 setServerError({
                     status: 0,
@@ -69,6 +71,28 @@ const UserSavedJobsList = ({
         setPage(1)
     }, [search, sort])
 
+    const handleUnsaveJob = async (id: number) => {
+        try {
+            setWait(true)
+            const res = await jobsApi.unSaveJob(id)
+            if (res.ok) {
+                setSavedJobs(prev => {
+                    const updated = prev.filter(job => job.id !== id)
+                    setEmpty(updated.length === 0)
+                    return updated
+                })
+                return
+            }
+            setServerError({status:res.status, message:res.error})
+        } catch (error) {
+            setServerError({
+                status: 0,
+                message: "No se pudo conectar con el servidor. Intentá nuevamente."
+            })
+        } finally {
+            setWait(false)
+        }
+    }
     return (
         <div className={styles.container}>
             {empty ? (
@@ -94,6 +118,7 @@ const UserSavedJobsList = ({
                                 className={styles.bookmark}
                                 aria-label="Quitar de guardados"
                                 title="Quitar de guardados"
+                                onClick={() => handleUnsaveJob(job.id)}
                             >
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M6 3.5A1.5 1.5 0 0 1 7.5 2h9A1.5 1.5 0 0 1 18 3.5V22l-6-4-6 4V3.5Z" />

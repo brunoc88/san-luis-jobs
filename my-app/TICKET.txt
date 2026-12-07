@@ -1,9 +1,8 @@
 Objetivos
         
         AHORA:
-            USER PROFILE
-             - LLAMADO A PROFILE/EDIT
-             - ELIMINACION DE EMPLEO GUARDADO
+            EDIT PROFILE
+             
     
         DESPUES:
 

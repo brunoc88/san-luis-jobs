@@ -84,6 +84,7 @@ const UserProfilePage = () => {
                                         className={styles.settingsButton}
                                         aria-label="Editar cuenta"
                                         title="Editar cuenta"
+                                        onClick={()=>router.push(`/user/${username}/edit`)}
                                     >
 
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
