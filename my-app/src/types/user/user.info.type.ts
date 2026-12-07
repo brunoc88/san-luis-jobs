@@ -24,3 +24,11 @@ export type SuspendeAccount = {
     email:string
     pic:string
 }
+
+export type BasicInfo = {
+    username:string
+    pic:string
+    isPublic:boolean
+    email?:string
+    description?:string
+}

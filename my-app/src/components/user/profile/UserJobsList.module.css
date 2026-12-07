@@ -1,0 +1,124 @@
+
+.container {
+    width: 100%;
+}
+
+.table {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #d2d2d2;
+    border-radius: 8px;
+}
+
+.jobRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    gap: 15px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #d2d2d2;
+}
+
+.jobRow:last-child {
+    border-bottom: none;
+}
+
+.jobTitle {
+    min-width: 0;
+    color: #858585;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.jobTitle:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.statusDot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.active {
+    color: #55c94b;
+}
+
+.active .statusDot {
+    background: #55c94b;
+}
+
+.paused {
+    color: #d5c500;
+}
+
+.paused .statusDot {
+    background: #d5c500;
+}
+
+.finished {
+    color: #e33;
+}
+
+.finished .statusDot {
+    background: #e33;
+}
+
+.empty {
+    padding: 18px 12px;
+    border: 1px solid #d2d2d2;
+    border-radius: 8px;
+    color: #888;
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #777;
+}
+
+.pagination button {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    color: #555;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .jobRow {
+        padding: 9px;
+    }
+
+    .jobTitle {
+        font-size: 13px;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+}

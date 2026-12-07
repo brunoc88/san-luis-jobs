@@ -2,6 +2,11 @@ import handleResponse from "@/lib/handleResponse"
 
 let url = '/api/users'
 
+type JobQueryParams = {
+    page: number
+    search?: string
+    sort?: 'recent' | 'alphabetical'
+}
 
 export const usersApi = {
     registerUser: async (formData: FormData) => {
@@ -82,12 +87,57 @@ export const usersApi = {
         return await handleResponse(res)
     },
 
-    getAudit:async (id:number) => {
+    getAudit: async (id: number) => {
         const res = await fetch(`${url}/${id}/suspension-audit`, {
-            method:'GET',
-            credentials:'include'
+            method: 'GET',
+            credentials: 'include'
         })
 
         return await handleResponse(res)
+    },
+
+    getUserInfo: async (username: string) => {
+        const res = await fetch(`${url}/username/${username}`, {
+            method: 'GET',
+            credentials: 'include'
+        })
+
+        return handleResponse(res)
+    },
+
+    getUserJobs: async (username: string, params: JobQueryParams) => {
+        const query = new URLSearchParams({
+            page: String(params.page),
+            search: params.search ?? '',
+            sort: params.sort ?? 'recent'
+        })
+
+        const res = await fetch(
+            `${url}/username/${username}/jobs?${query}`,
+            {
+                method: 'GET',
+                credentials: 'include'
+            }
+        )
+
+        return handleResponse(res)
+    },
+
+    getUserSavedJobs: async (username: string, params: JobQueryParams) => {
+        const query = new URLSearchParams({
+            page: String(params.page),
+            search: params.search ?? '',
+            sort: params.sort ?? 'recent'
+        })
+
+        const res = await fetch(
+            `${url}/username/${username}/saved-jobs?${query}`,
+            {
+                method: 'GET',
+                credentials: 'include'
+            }
+        )
+
+        return handleResponse(res)
     }
 }
