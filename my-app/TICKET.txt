@@ -2,7 +2,12 @@ Objetivos
         
         AHORA:
             EDIT PROFILE
-             
+                FALTA:
+                    FRONTED: FORM(CAMBIAR EMAIL/CONFIRMAR EMAIL/CV/FOTO)
+                    BACKEND:(CARGAR CV/ CAMBIAR FOTO DE PERFIL)
+                IMPORTANTE: 
+                    SI O SI TOCAR EL TEMA DE SESSIONES YA QUE SI CAMBIAMOS PRIVACIDAD SE MANTIENE EN
+                    SESION Y ES ENGANIOSA PARA EL BOTON DE CAMBIAR PRIVACIDAD
     
         DESPUES:
 
@@ -68,6 +73,13 @@ Objetivos
                    
         
     FINAL:
+        IMPORTANTE: VAMOS A MODIFICAR LA DOCUMENTACION:
+            VAMOS A HACER TODO EL HILO EN UN SOLO DOCUMENTACION.
+            POR EJEMPLO: 
+                - CREAR UN USUARIO / 
+                    BACKEND:(CONTROLLER/SERVICE/REPO)
+                    FRONTEND: UX
+            
         - REVIDAR DOCUMENTACION
         - DOCUMENTAR O REDOCUMENTAR
 

@@ -139,5 +139,42 @@ export const usersApi = {
         )
 
         return handleResponse(res)
+    },
+
+    changeUsername: async (data:{username:string}) => {
+        const res = await fetch(`${url}/me/username`, {
+            method:'PATCH',
+            body:JSON.stringify(data),
+            credentials:'include'
+        })
+        return handleResponse(res)
+    },
+
+    changePassword: async (data:{ currentPassword: string, password: string, password2: string })=>{
+        const res = await fetch(`${url}/me/password`, {
+            method:'PATCH',
+            body:JSON.stringify(data),
+            credentials:'include'
+        })
+        return handleResponse(res)
+    },
+
+    changePrivacy: async () => {
+        const res = await fetch(`${url}/me/privacy`, {
+            method:'PATCH',
+            credentials:'include'
+        })
+
+        return handleResponse(res)
+    },
+
+    deactivateMyAccount: async (data:{password:string}) => {
+        const res = await fetch(`${url}/me/deactivate`, {
+            method:'PATCH',
+            body:JSON.stringify(data),
+            credentials:'include'
+        })
+
+        return handleResponse(res)
     }
 }

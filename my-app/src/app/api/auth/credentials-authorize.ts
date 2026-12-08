@@ -17,5 +17,5 @@ export const authorizeUser = async ({ user, password }: AuthorizeInput): Promise
     const isValid = await bcrypt.compare(password, userDB.password)
     if (!isValid) return null
 
-    return { id: userDB.id, email: userDB.email, username: userDB.username, role: userDB.role }
+    return { id: userDB.id, email: userDB.email, username: userDB.username, role: userDB.role, visibility:userDB.visibility }
 }

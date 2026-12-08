@@ -50,7 +50,8 @@ export const authOptions: AuthOptions = {
           id: user.id,
           email: user.email,
           name: user.username,
-          role: user.role
+          role: user.role,
+          visibility: user.visibility
         }
       }
     }),
@@ -69,6 +70,7 @@ export const authOptions: AuthOptions = {
           token.email = user.email
           token.name = user.name
           token.role = user.role
+          token.visibility = user.visibility
         }
 
         if (account?.provider === "google") {
@@ -93,6 +95,7 @@ export const authOptions: AuthOptions = {
           token.email = dbUser.email
           token.name = dbUser.username
           token.role = dbUser.role
+          token.visibility = dbUser.visibility
         }
       }
 
@@ -105,6 +108,7 @@ export const authOptions: AuthOptions = {
         session.user.email = token.email as string
         session.user.name = token.name as string
         session.user.role = token.role as string
+        session.user.visibility = token.visibility as boolean
       }
 
       return session

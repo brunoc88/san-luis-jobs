@@ -7,5 +7,6 @@ export type AuthorizedUser = {
   id:number,
   email: string,
   username: string,
-  role: string
+  role: string,
+  visibility: boolean
 }

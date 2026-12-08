@@ -5,7 +5,7 @@ import { rateLimiter } from "@/lib/rate-limit/rateLimiter"
 import { userService } from "@/services/user.service"
 import { NextResponse } from "next/server"
 
-export const PATCH = async () => {
+export const PATCH = async (req:Request) => {
     try {
         const userId = await requireSession()
 
@@ -17,7 +17,7 @@ export const PATCH = async () => {
 
         if (!allowedByUserId) {
             return NextResponse.json(
-                { error: "Too many requests" },
+                { error: "Demasiados intentos. Intente nuevamente más tarde." },
                 { status: 429 }
             )
         }

@@ -247,7 +247,7 @@ export const userService = {
         if (!userData) throw new NotFoundError()
 
         const isValid = await bcrypt.compare(password, userData.password)
-        if (!isValid) throw new ForbiddenError('password incorrecto')
+        if (!isValid) throw new BadRequestError('password incorrecto')
 
         await jobRepo.deactivateAllMyJobsById(userData.id)
 
@@ -282,7 +282,7 @@ export const userService = {
 
         const isValid = await bcrypt.compare(currentPassword, userData.password)
 
-        if (!isValid) throw new ForbiddenError('password invalido')
+        if (!isValid) throw new BadRequestError('La contraseña actual es incorrecta')
 
         const newHashedPassword = await bcrypt.hash(newPassword, 10)
 
