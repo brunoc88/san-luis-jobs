@@ -2,6 +2,7 @@
 
 import ServerErrorPage from "@/components/common/ServerErrorPage"
 import ChangeAccountPrivacy from "@/components/user/profile/edit/ChangeAccountPrivacy"
+import ChangeEmail from "@/components/user/profile/edit/ChangeEmail"
 import ChangePassword from "@/components/user/profile/edit/ChangePassword"
 import ChangeUsername from "@/components/user/profile/edit/ChangeUsername"
 import SuspendAccount from "@/components/user/profile/edit/SuspendAccount"
@@ -113,6 +114,25 @@ const EditProfilePage = () => {
 
                 </div>
                 <div>
+                    Cambiar Email
+                    {action === 'email' &&
+                        <ChangeEmail
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    }
+                    {(action !== 'email') &&
+                        <div>
+                            <button
+                                onClick={() => setAction('email')}
+                            >Cambiar</button>
+                        </div>
+                    }
+                </div>
+                <div>
                     Suspender cuenta
                     {action === 'delete' &&
                         <SuspendAccount
@@ -131,7 +151,7 @@ const EditProfilePage = () => {
                         </div>
                     }
 
-                </div>
+                </div>       
             </div>
         </div>
     )

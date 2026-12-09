@@ -130,7 +130,7 @@ export const userService = {
             throw new NotFoundError('Perfil no encontrado')
         }
 
-        if(!userData.isActive || userData.isSuspended) {
+        if (!userData.isActive || userData.isSuspended) {
             throw new ForbiddenError('Perfil no disponible')
         }
 
@@ -295,7 +295,9 @@ export const userService = {
         const userData = await userRepo.findById(id)
         if (!userData) throw new NotFoundError()
 
-        if (userData.email === email) throw new ForbiddenError('El email es el mismo')
+        if (userData.email === email) {
+            throw new BadRequestError('El nuevo email debe ser diferente al actual')
+        }
 
         const emailInUse = await userRepo.findByEmail(email)
         if (emailInUse) throw new ConflictError('email no disponible')

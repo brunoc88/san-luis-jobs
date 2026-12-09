@@ -141,38 +141,56 @@ export const usersApi = {
         return handleResponse(res)
     },
 
-    changeUsername: async (data:{username:string}) => {
+    changeUsername: async (data: { username: string }) => {
         const res = await fetch(`${url}/me/username`, {
-            method:'PATCH',
-            body:JSON.stringify(data),
-            credentials:'include'
+            method: 'PATCH',
+            body: JSON.stringify(data),
+            credentials: 'include'
         })
         return handleResponse(res)
     },
 
-    changePassword: async (data:{ currentPassword: string, password: string, password2: string })=>{
+    changePassword: async (data: { currentPassword: string, password: string, password2: string }) => {
         const res = await fetch(`${url}/me/password`, {
-            method:'PATCH',
-            body:JSON.stringify(data),
-            credentials:'include'
+            method: 'PATCH',
+            body: JSON.stringify(data),
+            credentials: 'include'
         })
         return handleResponse(res)
     },
 
     changePrivacy: async () => {
         const res = await fetch(`${url}/me/privacy`, {
-            method:'PATCH',
-            credentials:'include'
+            method: 'PATCH',
+            credentials: 'include'
         })
 
         return handleResponse(res)
     },
 
-    deactivateMyAccount: async (data:{password:string}) => {
+    changeEmail: async (data: { email: string }) => {
+        const res = await fetch(`${url}/me/email`, {
+            method: 'PATCH',
+            body: JSON.stringify(data),
+            credentials: 'include'
+        })
+
+        return handleResponse(res)
+    },
+
+    confirmNewEmail: async (token: string | null) => {
+        const res = await fetch(`${url}/me/email/verify?token=${token}`, {
+            method: 'GET'
+        })
+
+        return handleResponse(res)
+    },
+
+    deactivateMyAccount: async (data: { password: string }) => {
         const res = await fetch(`${url}/me/deactivate`, {
-            method:'PATCH',
-            body:JSON.stringify(data),
-            credentials:'include'
+            method: 'PATCH',
+            body: JSON.stringify(data),
+            credentials: 'include'
         })
 
         return handleResponse(res)

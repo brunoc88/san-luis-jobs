@@ -298,7 +298,7 @@ export const mailService = {
     sendChangeEmailVerification: async (email: string, token: string) => {
 
         const verificationUrl =
-            `${process.env.NEXT_PUBLIC_APP_URL}/api/users/me/email/verify?token=${token}`
+            `${process.env.FRONT_URL}/user/email-confirm?token=${token}`
 
         await transporter.sendMail({
             from: 'Soporte <no-reply@app.com>',

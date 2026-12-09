@@ -3,7 +3,7 @@ Objetivos
         AHORA:
             EDIT PROFILE
                 FALTA:
-                    FRONTED: FORM(CAMBIAR EMAIL/CONFIRMAR EMAIL/CV/FOTO)
+                    FRONTED: FORM(CV/FOTO)
                     BACKEND:(CARGAR CV/ CAMBIAR FOTO DE PERFIL)
                 IMPORTANTE: 
                     SI O SI TOCAR EL TEMA DE SESSIONES YA QUE SI CAMBIAMOS PRIVACIDAD SE MANTIENE EN
