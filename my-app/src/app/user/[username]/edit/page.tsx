@@ -6,6 +6,8 @@ import ChangeEmail from "@/components/user/profile/edit/ChangeEmail"
 import ChangePassword from "@/components/user/profile/edit/ChangePassword"
 import ChangeUsername from "@/components/user/profile/edit/ChangeUsername"
 import SuspendAccount from "@/components/user/profile/edit/SuspendAccount"
+import UploadCv from "@/components/user/profile/edit/UploadCv"
+import UploadPicProfile from "@/components/user/profile/edit/uploadPicProfile"
 import { useSession } from "next-auth/react"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
@@ -17,6 +19,8 @@ export type EditAction =
     | 'picture'
     | 'privacy'
     | 'delete'
+    | 'cv'
+    | 'pic'
     | null
 
 const EditProfilePage = () => {
@@ -132,6 +136,46 @@ const EditProfilePage = () => {
                         </div>
                     }
                 </div>
+                <div>
+                    Subir Cv
+                    {action === 'cv' &&
+                        <UploadCv
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    }
+                    {(action !== 'cv') &&
+                        <div>
+                            <button
+                                onClick={() => setAction('cv')}
+                            >Cambiar</button>
+                        </div>
+                    }
+
+                </div> 
+                <div>
+                    Cambiar foto de perfil
+                    {action === 'pic' &&
+                        <UploadPicProfile
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    }
+                    {(action !== 'pic') &&
+                        <div>
+                            <button
+                                onClick={() => setAction('pic')}
+                            >Cambiar</button>
+                        </div>
+                    }
+
+                </div> 
                 <div>
                     Suspender cuenta
                     {action === 'delete' &&

@@ -341,5 +341,91 @@ export const userService = {
 
         await userRepo.changeEmailById(userData.id, userData.pendingEmail)
         await verificationTokenRepo.delete(tokenData.token)
+    },
+
+    uploadCvFile: async (id: number, cvFile: File) => {
+        const user = await requireActiveUserById(id)
+
+        const userData = await userRepo.findById(user.id)
+
+        if (!userData) throw new NotFoundError()
+
+        let cvUrl: string | null = null
+        let cvPublicId: string | null = null
+
+        try {
+            const uploadResult = await uploadFile(cvFile, {
+                folder: "users-cv",
+                maxSize: 10 * 1024 * 1024,
+                allowedMimeTypes: [
+                    "application/pdf",
+                    "application/msword",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                ],
+                resourceType: "raw"
+            })
+
+            cvUrl = uploadResult.url
+            cvPublicId = uploadResult.publicId
+
+            await userRepo.uploadCv(user.id, {
+                cv: cvUrl,
+                cvPublicId
+            })
+
+        } catch (error) {
+            if (cvPublicId) {
+                await deleteFile(cvPublicId, "raw")
+            }
+
+            throw error
+        }
+
+        // Eliminamos el CV anterior después de actualizar la DB.
+        if (userData.cvPublicId) {
+            await deleteFile(userData.cvPublicId, "raw")
+        }
+    },
+
+    uploadPicProfile: async (id: number, imageFile: File) => {
+        const user = await requireActiveUserById(id)
+
+        const userData = await userRepo.findById(user.id)
+
+        if (!userData) throw new NotFoundError()
+
+        let imagePublicId: string | null = null
+
+        try {
+            const uploadResult = await uploadFile(imageFile, {
+                folder: "users",
+                maxSize: 5 * 1024 * 1024,
+                allowedMimeTypes: [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ],
+                resourceType: "image"
+            })
+
+            imagePublicId = uploadResult.publicId
+
+            await userRepo.uploadPicProfile(user.id, {
+                pic: uploadResult.url,
+                picPublicId: imagePublicId
+            })
+
+        } catch (error) {
+            if (imagePublicId) {
+                await deleteFile(imagePublicId, "image")
+            }
+
+            throw error
+        }
+
+        // Eliminamos la imagen anterior después de actualizar la DB.
+        if (userData.picPublicId) {
+            await deleteFile(userData.picPublicId, "image")
+        }
     }
 }

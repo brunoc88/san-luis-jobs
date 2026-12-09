@@ -186,6 +186,24 @@ export const usersApi = {
         return handleResponse(res)
     },
 
+    uploadCv: async (formdata: FormData) => {
+        const res = await fetch(`${url}/me/upload/cv`, {
+            method:'PATCH',
+            body: formdata,
+            credentials:'include'
+        })
+        return handleResponse(res)
+    },
+
+    uploadProfilePic: async (formdata: FormData) => {
+        const res = await fetch(`${url}/me/upload/picProfile`, {
+            method:'PATCH',
+            body: formdata,
+            credentials:'include'
+        })
+        return handleResponse(res)
+    },
+
     deactivateMyAccount: async (data: { password: string }) => {
         const res = await fetch(`${url}/me/deactivate`, {
             method: 'PATCH',

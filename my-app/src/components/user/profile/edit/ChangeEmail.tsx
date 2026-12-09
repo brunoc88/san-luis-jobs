@@ -43,6 +43,11 @@ const ChangeEmail = ({ setServerError, setSending, sending, setMessage, setActio
                 reset()
                 return
             }
+            else if (res.status === 400) {
+                setMessage(res.error)
+                reset()
+                return
+            }
             setServerError({ status: res.status, message: res.error })
             return
         } catch (error) {

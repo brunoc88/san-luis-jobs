@@ -23,23 +23,7 @@ Objetivos
                     AL CREAR LA CUENTA NOS APARECE EL MENSAJE DE VAMOS A ABRIEL EL EMAIL Y EL BOTON DE REDIGIR
                     AL LOGIN Y ARRIBA EN LA NAVBAR TAMBIEN
                 JOBS ID/EDIT: SI NO TENGO SESION Y ME LOGUEO ME LLEVA AL LOGIN EN VEZ DEL JOB A EDITAR
-            
-
-
-        - PENDIENTES:
-      
-         - USER
-        /CONFIG:
-        RATE LIMIT
-        (ACCIONES DE LA CUENTA: FOTO, CARGAR O CAMBIAR CV
-         ETC)
-        - ENDPOINT/SERVICE/REPO
-        - TEST
-        - DOCUMENTAR
-   
-
-                    
-                    
+                           
                 
     SIGUIENTE:
         ### [AUTH] Validación global de sesión y actualización de permisos

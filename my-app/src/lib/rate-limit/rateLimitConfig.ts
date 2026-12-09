@@ -330,5 +330,19 @@ export const rateLimitConfig = {
       limit: 10,
       windowMs: 15 * 60 * 1000
     }
+  },
+
+  changeCv: {
+    user: {
+      limit: 5,
+      windowMs: 60 * 60 * 1000
+    }
+  },
+
+  changePic: {
+    user: {
+      limit: 5,
+      windowMs: 60 * 60 * 1000
+    }
   }
 }
