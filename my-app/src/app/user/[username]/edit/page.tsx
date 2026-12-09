@@ -11,6 +11,7 @@ import UploadPicProfile from "@/components/user/profile/edit/uploadPicProfile"
 import { useSession } from "next-auth/react"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
+import styles from './EditProfilePage.module.css'
 
 export type EditAction =
     | 'username'
@@ -50,16 +51,24 @@ const EditProfilePage = () => {
     }, [status])
 
 
-    
+
     if (serverError) return <ServerErrorPage message={serverError.message} />
+
     return (
-        <div>
-            <div>
-                <h1>Edita tus datos cuando quieras!</h1>
-                <div>{message}</div>
-                <div>
-                    Cambiar nombre de usuario
-                    {action === 'username' &&
+        <main className={styles.editProfile}>
+            <h1 className={styles.title}>
+                Edita tus datos cuando quieras!
+            </h1>
+
+            {message && (
+                <p className={styles.message}>{message}</p>
+            )}
+
+            <section className={styles.options}>
+
+                <div className={styles.option}>
+                    <span>Cambiar nombre de usuario</span>
+                    {action === 'username' ? (
                         <ChangeUsername
                             setServerError={setServerError}
                             setSending={setSending}
@@ -67,19 +76,16 @@ const EditProfilePage = () => {
                             setMessage={setMessage}
                             setAction={setAction}
                         />
-                    }
-                    {(action !== 'username') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('username')}
-                            >Cambiar</button>
-                        </div>
-                    }
-
+                    ) : (
+                        <button onClick={() => setAction('username')}>
+                            Cambiar
+                        </button>
+                    )}
                 </div>
-                <div>
-                    Cambiar Password
-                    {action === 'password' &&
+
+                <div className={styles.option}>
+                    <span>Cambiar password</span>
+                    {action === 'password' ? (
                         <ChangePassword
                             setServerError={setServerError}
                             setSending={setSending}
@@ -87,39 +93,16 @@ const EditProfilePage = () => {
                             setMessage={setMessage}
                             setAction={setAction}
                         />
-                    }
-                    {(action !== 'password') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('password')}
-                            >Cambiar</button>
-                        </div>
-                    }
-
+                    ) : (
+                        <button onClick={() => setAction('password')}>
+                            Cambiar
+                        </button>
+                    )}
                 </div>
-                <div>
-                    Cambiar cuenta a {data?.user.visibility ? 'Privada' : 'Publica'}
-                    {action === 'privacy' &&
-                        <ChangeAccountPrivacy
-                            setServerError={setServerError}
-                            setSending={setSending}
-                            sending={sending}
-                            setMessage={setMessage}
-                            setAction={setAction}
-                        />
-                    }
-                    {(action !== 'privacy') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('privacy')}
-                            >Cambiar</button>
-                        </div>
-                    }
 
-                </div>
-                <div>
-                    Cambiar Email
-                    {action === 'email' &&
+                <div className={styles.option}>
+                    <span>Cambiar email</span>
+                    {action === 'email' ? (
                         <ChangeEmail
                             setServerError={setServerError}
                             setSending={setSending}
@@ -127,38 +110,16 @@ const EditProfilePage = () => {
                             setMessage={setMessage}
                             setAction={setAction}
                         />
-                    }
-                    {(action !== 'email') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('email')}
-                            >Cambiar</button>
-                        </div>
-                    }
+                    ) : (
+                        <button onClick={() => setAction('email')}>
+                            Cambiar
+                        </button>
+                    )}
                 </div>
-                <div>
-                    Subir Cv
-                    {action === 'cv' &&
-                        <UploadCv
-                            setServerError={setServerError}
-                            setSending={setSending}
-                            sending={sending}
-                            setMessage={setMessage}
-                            setAction={setAction}
-                        />
-                    }
-                    {(action !== 'cv') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('cv')}
-                            >Cambiar</button>
-                        </div>
-                    }
 
-                </div> 
-                <div>
-                    Cambiar foto de perfil
-                    {action === 'pic' &&
+                <div className={styles.option}>
+                    <span>Cambiar foto de perfil</span>
+                    {action === 'pic' ? (
                         <UploadPicProfile
                             setServerError={setServerError}
                             setSending={setSending}
@@ -166,19 +127,52 @@ const EditProfilePage = () => {
                             setMessage={setMessage}
                             setAction={setAction}
                         />
-                    }
-                    {(action !== 'pic') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('pic')}
-                            >Cambiar</button>
-                        </div>
-                    }
+                    ) : (
+                        <button onClick={() => setAction('pic')}>
+                            Cambiar
+                        </button>
+                    )}
+                </div>
 
-                </div> 
-                <div>
-                    Suspender cuenta
-                    {action === 'delete' &&
+                <div className={styles.option}>
+                    <span>
+                        Cambiar cuenta a {data?.user.visibility ? 'Privada' : 'Pública'}
+                    </span>
+                    {action === 'privacy' ? (
+                        <ChangeAccountPrivacy
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    ) : (
+                        <button onClick={() => setAction('privacy')}>
+                            Cambiar
+                        </button>
+                    )}
+                </div>
+
+                <div className={styles.option}>
+                    <span>Subir CV</span>
+                    {action === 'cv' ? (
+                        <UploadCv
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    ) : (
+                        <button onClick={() => setAction('cv')}>
+                            Cambiar
+                        </button>
+                    )}
+                </div>
+
+                <div className={styles.option}>
+                    <span>Eliminar cuenta</span>
+                    {action === 'delete' ? (
                         <SuspendAccount
                             setServerError={setServerError}
                             setSending={setSending}
@@ -186,18 +180,15 @@ const EditProfilePage = () => {
                             setMessage={setMessage}
                             setAction={setAction}
                         />
-                    }
-                    {(action !== 'delete') &&
-                        <div>
-                            <button
-                                onClick={() => setAction('delete')}
-                            >Cambiar</button>
-                        </div>
-                    }
+                    ) : (
+                        <button onClick={() => setAction('delete')}>
+                            Eliminar
+                        </button>
+                    )}
+                </div>
 
-                </div>       
-            </div>
-        </div>
+            </section>
+        </main>
     )
 }
 
