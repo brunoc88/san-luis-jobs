@@ -41,16 +41,18 @@ const EditProfilePage = () => {
             return
         }
 
-        {/**
-            if (data?.user.name !== username) {
+        if (data?.user.name !== username) {
             router.replace('/')
-            return
         }
-        */}
+    }, [status, data, username, router])
 
-    }, [status])
+    const isAuthorized =
+        status === 'authenticated' &&
+        data?.user.name === username
 
-
+    if (status === 'loading' || !isAuthorized) {
+        return null
+    }
 
     if (serverError) return <ServerErrorPage message={serverError.message} />
 
