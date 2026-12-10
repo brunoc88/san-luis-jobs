@@ -5,21 +5,7 @@ Objetivos
                     SI O SI TOCAR EL TEMA DE SESSIONES YA QUE SI CAMBIAMOS PRIVACIDAD SE MANTIENE EN
                     SESION Y ES ENGANIOSA PARA EL BOTON DE CAMBIAR PRIVACIDAD
     
-        DESPUES:
-
-            NAVBAR:    
-                - UX
-            
-            ARREGLAR:
-            NAVBAR
-                INICIAR SESION:
-                    EN CONFIRMACION DE TOKEN APARECE EL MENSAJE DE CUANTA ACTIVADA Y EL BOTON DE REDIRECCIONAMIENTO
-                    AL LOGIN Y A LA VEZ EL DE LA NADVAR
-                CUENTA CREADA EXITOSA:
-                    AL CREAR LA CUENTA NOS APARECE EL MENSAJE DE VAMOS A ABRIEL EL EMAIL Y EL BOTON DE REDIGIR
-                    AL LOGIN Y ARRIBA EN LA NAVBAR TAMBIEN
-                JOBS ID/EDIT: SI NO TENGO SESION Y ME LOGUEO ME LLEVA AL LOGIN EN VEZ DEL JOB A EDITAR
-                           
+       
                 
     SIGUIENTE:
         ### [AUTH] Validación global de sesión y actualización de permisos
@@ -45,11 +31,37 @@ Objetivos
 
  
         
-        
-        
+   ## Política de privacidad — revisión pendiente antes del lanzamiento
+
+- [ ] Revisar legalmente la Política de privacidad según la legislación argentina de protección de datos personales.
+- [ ] Definir plazos y criterios de conservación de datos de cuentas desactivadas o suspendidas.
+- [ ] Definir el procedimiento para solicitudes excepcionales de eliminación de datos personales.
+- [ ] Revisar las condiciones de tratamiento de datos de Neon, Cloudinary, Google OAuth y el proveedor de correo electrónico.
+- [ ] Verificar dónde se almacenan y procesan los datos y posibles transferencias internacionales.
+- [ ] Revisar los permisos de acceso y descarga de los CV.
+- [ ] Informar claramente sobre la visibilidad del correo electrónico al configurar un perfil público.
+- [ ] Verificar que el texto coincida con el funcionamiento real de la aplicación.
+- [ ] Definir el correo oficial de contacto y la fecha de vigencia de la política.
+- [ ] Realizar una revisión legal final antes de publicar.
+
+
+     DESPUES:
+            
+            ARREGLAR:
+            NAVBAR
+                INICIAR SESION:
+                    EN CONFIRMACION DE TOKEN APARECE EL MENSAJE DE CUANTA ACTIVADA Y EL BOTON DE REDIRECCIONAMIENTO
+                    AL LOGIN Y A LA VEZ EL DE LA NADVAR
+                CUENTA CREADA EXITOSA:
+                    AL CREAR LA CUENTA NOS APARECE EL MENSAJE DE VAMOS A ABRIEL EL EMAIL Y EL BOTON DE REDIGIR
+                    AL LOGIN Y ARRIBA EN LA NAVBAR TAMBIEN
+                JOBS ID/EDIT: SI NO TENGO SESION Y ME LOGUEO ME LLEVA AL LOGIN EN VEZ DEL JOB A EDITAR
+
+                         
     URGENTE: SOLUCIONAR EL PROBLEMA DE EMAIL SLJOBS  
         - CAMBIAR LAS CREDENCIALES DE CLOUDINARY & APP PASSWORD
-        - EN CLOUDINARY PERMITIR EL ENVIO DE PDF EN SETTING/SECURITY  
+        - GOOGLEOAUTH
+        - MODIFICAR UX CONTACT CUANDO TENGAMOS EL EMAIL
                    
         
     FINAL:

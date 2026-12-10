@@ -51,7 +51,8 @@ export const authOptions: AuthOptions = {
           email: user.email,
           name: user.username,
           role: user.role,
-          visibility: user.visibility
+          visibility: user.visibility,
+          pic: user.pic
         }
       }
     }),
@@ -71,6 +72,7 @@ export const authOptions: AuthOptions = {
           token.name = user.name
           token.role = user.role
           token.visibility = user.visibility
+          token.pic = user.pic
         }
 
         if (account?.provider === "google") {
@@ -86,7 +88,7 @@ export const authOptions: AuthOptions = {
                 password: "",
                 role: "common",
                 isActive: true,
-                pic: "/default-avatar.png" 
+                pic: "/default-avatar.png"
               }
             })
           }
@@ -96,6 +98,7 @@ export const authOptions: AuthOptions = {
           token.name = dbUser.username
           token.role = dbUser.role
           token.visibility = dbUser.visibility
+          token.pic = dbUser.pic
         }
       }
 
@@ -109,6 +112,7 @@ export const authOptions: AuthOptions = {
         session.user.name = token.name as string
         session.user.role = token.role as string
         session.user.visibility = token.visibility as boolean
+        session.user.pic = token.pic as string
       }
 
       return session

@@ -1,0 +1,28 @@
+docs/
+│
+├── users/
+│   │
+│   ├── create-user/
+│   │   ├── README.md
+│   │   │
+│   │   ├── backend/
+│   │   │   ├── controller.md
+│   │   │   ├── service.md
+│   │   │   ├── repository.md
+│   │   │   ├── domain.md
+│   │   │   └── schemas.md
+│   │   │
+│   │   └── frontend/
+│   │       ├── components.md
+│   │       ├── hooks.md
+│   │       └── flow.md
+│   │
+│   ├── update-user/
+│   │   ├── backend/
+│   │   └── frontend/
+│   │
+│   └── deactivate-user/
+│       ├── backend/
+│       └── frontend/
+│
+└── authentication/

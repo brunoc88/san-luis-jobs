@@ -9,4 +9,5 @@ export type AuthorizedUser = {
   username: string,
   role: string,
   visibility: boolean
+  pic:string
 }

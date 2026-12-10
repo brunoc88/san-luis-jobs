@@ -1,0 +1,172 @@
+
+.privacyPage {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 55px 40px 70px;
+    color: #444;
+}
+
+.header {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.header h1 {
+    margin-bottom: 25px;
+    color: #777;
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.header p {
+    margin-bottom: 10px;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacyContent {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.privacySection {
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.privacySection h2,
+.emailSection h2 {
+    margin-bottom: 18px;
+    color: #555;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.privacySection p,
+.emailSection p {
+    margin: 0 0 13px;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacySection p:last-child,
+.emailSection p:last-child {
+    margin-bottom: 0;
+}
+
+.privacySection ul {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-left: 22px;
+    margin: 15px 0;
+}
+
+.privacySection li {
+    padding-left: 5px;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.privacySection li::marker {
+    color: #aaa;
+}
+
+.privacySection strong {
+    color: #555;
+    font-weight: 500;
+}
+
+.emailSection {
+    padding: 25px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.emailSection a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #555;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+.emailSection a:hover {
+    color: #222;
+}
+
+.footer {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.footer p {
+    margin-bottom: 10px;
+    color: #888;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.footer span {
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .privacyPage {
+        padding: 35px 20px 50px;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .privacyContent {
+        gap: 28px;
+    }
+
+    .privacySection h2,
+    .emailSection h2 {
+        font-size: 17px;
+    }
+
+    .privacySection p,
+    .emailSection p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .privacySection li {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .emailSection {
+        padding: 20px;
+    }
+
+    .emailSection a {
+        font-size: 14px;
+    }
+}
