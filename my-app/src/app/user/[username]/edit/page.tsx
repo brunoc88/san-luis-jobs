@@ -25,7 +25,7 @@ export type EditAction =
     | null
 
 const EditProfilePage = () => {
-    const { data, status } = useSession()
+    const { data, status, update } = useSession()
     const router = useRouter()
     const { username } = useParams()
     const [serverError, setServerError] = useState<{ status: number, message: string }>()
@@ -77,6 +77,7 @@ const EditProfilePage = () => {
                             sending={sending}
                             setMessage={setMessage}
                             setAction={setAction}
+                            updateSession={update}
                         />
                     ) : (
                         <button onClick={() => setAction('username')}>
@@ -128,6 +129,7 @@ const EditProfilePage = () => {
                             sending={sending}
                             setMessage={setMessage}
                             setAction={setAction}
+                            updateSession={update}
                         />
                     ) : (
                         <button onClick={() => setAction('pic')}>
@@ -147,6 +149,7 @@ const EditProfilePage = () => {
                             sending={sending}
                             setMessage={setMessage}
                             setAction={setAction}
+                            updateSession={update}
                         />
                     ) : (
                         <button onClick={() => setAction('privacy')}>

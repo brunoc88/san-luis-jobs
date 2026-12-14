@@ -212,5 +212,12 @@ export const usersApi = {
         })
 
         return handleResponse(res)
+    },
+
+    checkSession: async () => {
+        const res = await fetch(`${url}/me/session`,{
+            method:'GET'
+        })
+        return handleResponse(res)
     }
 }

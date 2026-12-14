@@ -427,5 +427,22 @@ export const userService = {
         if (userData.picPublicId) {
             await deleteFile(userData.picPublicId, "image")
         }
+    },
+
+    checkAccountState: async (id:number) => {
+        const user = await userRepo.findById(id)
+
+        if(!user) throw new NotFoundError()
+        
+        return {
+            id: user.id,
+            username: user.username,
+            email: user.email,
+            visibility: user.visibility,
+            pic: user.pic,
+            role: user.role,
+            isActive: user.isActive,
+            isSuspended: user.isSuspended
+        }
     }
 }

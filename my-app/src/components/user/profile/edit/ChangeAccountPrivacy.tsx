@@ -9,9 +9,10 @@ type ChangeAccountPrivacyProps = {
     sending: boolean | undefined
     setMessage: Dispatch<SetStateAction<string | undefined>>
     setAction: Dispatch<SetStateAction<EditAction>>
+    updateSession: () => Promise<unknown>
 }
 
-const ChangeAccountPrivacy = ({ setServerError, setSending, sending, setMessage, setAction }: ChangeAccountPrivacyProps) => {
+const ChangeAccountPrivacy = ({ setServerError, setSending, sending, setMessage, setAction, updateSession }: ChangeAccountPrivacyProps) => {
 
     const handleChangePrivacty = async () => {
         try {
@@ -19,6 +20,7 @@ const ChangeAccountPrivacy = ({ setServerError, setSending, sending, setMessage,
             setSending(true)
             const res = await usersApi.changePrivacy()
             if (res.ok) {
+                await updateSession()
                 setAction(null)
                 setMessage('Cambio de privacidad exitoso!')
                 return

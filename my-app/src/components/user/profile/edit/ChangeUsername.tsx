@@ -11,9 +11,10 @@ type ChangeUsernameProps = {
     sending: boolean | undefined
     setMessage: Dispatch<SetStateAction<string | undefined>>
     setAction: Dispatch<SetStateAction<EditAction>>
+    updateSession: () => Promise<unknown>
 }
 
-const ChangeUsername = ({ setServerError, setSending, sending, setMessage, setAction }: ChangeUsernameProps) => {
+const ChangeUsername = ({ setServerError, setSending, sending, setMessage, setAction, updateSession }: ChangeUsernameProps) => {
     const {
         register,
         handleSubmit,
@@ -30,6 +31,7 @@ const ChangeUsername = ({ setServerError, setSending, sending, setMessage, setAc
             setSending(true)
             const res = await usersApi.changeUsername(data)
             if (res.ok) {
+                await updateSession()
                 setAction(null)
                 setMessage('Cambio de nombre de usuario exitoso!')
                 return

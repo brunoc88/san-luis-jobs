@@ -7,7 +7,7 @@ import { getLogoutRedirect } from "@/lib/utils/auth/logout.utils"
 import styles from "./navbar.module.css"
 
 const NavBar = ({ children }: { children: React.ReactNode }) => {
-    const { data: session } = useSession()
+    const { data: session, status } = useSession()
     const router = useRouter()
     const pathname = usePathname()
 
@@ -36,7 +36,7 @@ const NavBar = ({ children }: { children: React.ReactNode }) => {
                     <img src="/logo.png" alt="San Luis Jobs" />
                 </Link>
 
-                {session?.user.id ? (
+                {status === "loading" ? null : status === "authenticated" ? (
                     <button
                         className={styles.profileButton}
                         onClick={() => setSidebarOpen(!sidebarOpen)}

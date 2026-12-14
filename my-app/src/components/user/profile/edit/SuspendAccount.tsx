@@ -67,7 +67,7 @@ const SuspendAccount = ({ setServerError, setSending, sending, setMessage, setAc
                 (
                     <div>
                         <form onSubmit={handleSubmit(handleSuspendAccount)}>
-                            <input type="text"
+                            <input type="password"
                                 placeholder="Ingrese password"
                                 {...register('password')}
                             />

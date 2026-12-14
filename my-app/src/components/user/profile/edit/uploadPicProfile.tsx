@@ -9,9 +9,10 @@ type UploadPicProfileProps = {
     sending: boolean | undefined
     setMessage: Dispatch<SetStateAction<string | undefined>>
     setAction: Dispatch<SetStateAction<EditAction>>
+    updateSession: () => Promise<unknown>
 }
 
-const UploadPicProfile= ({ setServerError, setSending, sending, setMessage, setAction }: UploadPicProfileProps) => {
+const UploadPicProfile= ({ setServerError, setSending, sending, setMessage, setAction, updateSession }: UploadPicProfileProps) => {
     const {
         register,
         handleSubmit,
@@ -28,6 +29,7 @@ const UploadPicProfile= ({ setServerError, setSending, sending, setMessage, setA
 
             const res = await usersApi.uploadProfilePic(formData)
             if (res.ok) {
+                await updateSession()
                 setAction(null)
                 setMessage('Se actualizo tu imagen de perfil!')
                 return

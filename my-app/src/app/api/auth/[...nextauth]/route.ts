@@ -64,7 +64,8 @@ export const authOptions: AuthOptions = {
   ],
 
   callbacks: {
-    async jwt({ token, user, account }) {
+
+    async jwt({ token, user, account, trigger, session }) {
       if (user) {
         if (account?.provider === "credentials") {
           token.id = user.id
@@ -100,6 +101,33 @@ export const authOptions: AuthOptions = {
           token.visibility = dbUser.visibility
           token.pic = dbUser.pic
         }
+      }
+
+      if (trigger === "update") {
+        const userId = Number(token.id)
+
+        if (!Number.isInteger(userId)) return token
+
+        const dbUser = await prisma.user.findUnique({
+          where: { id: userId },
+          select: {
+            username: true,
+            email: true,
+            visibility: true,
+            pic: true,
+            role: true,
+            isActive: true,
+            isSuspended: true
+          }
+        })
+
+        if (!dbUser) return token
+
+        token.name = dbUser.username
+        token.email = dbUser.email
+        token.visibility = dbUser.visibility
+        token.pic = dbUser.pic
+        token.role = dbUser.role
       }
 
       return token
