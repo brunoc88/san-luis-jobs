@@ -444,5 +444,11 @@ export const userService = {
             isActive: user.isActive,
             isSuspended: user.isSuspended
         }
+    },
+
+    changeDescription: async (id:number, description: string) =>{
+        const user = await requireActiveUserById(id)
+
+        await userRepo.updateDescriptionById(user.id, description)
     }
 }

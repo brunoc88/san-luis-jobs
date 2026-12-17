@@ -98,54 +98,6 @@ export const loadFeedbacks = async () => {
             {
                 userId: users[8].id,
                 opinion: "Estaria bueno poder actualizar el CV desde el perfil."
-            },
-
-            // Usuario 9
-            {
-                userId: users[9].id,
-                opinion: "La interfaz es clara y no tiene opciones innecesarias."
-            },
-            {
-                userId: users[9].id,
-                opinion: "Me gustaria tener mas categorias para encontrar ofertas de distintos rubros."
-            },
-
-            // Usuario 10
-            {
-                userId: users[10].id,
-                opinion: "Buena propuesta, especialmente para conectar empresas y trabajadores de la provincia."
-            },
-            {
-                userId: users[10].id,
-                opinion: "Seria util poder consultar el estado de mis postulaciones."
-            },
-
-            // Usuario 11
-            {
-                userId: users[11].id,
-                opinion: "Me gusta que no sea necesario salir de la pagina para enviar el CV."
-            },
-            {
-                userId: users[11].id,
-                opinion: "Podrian incorporar mas localidades a medida que crezca la plataforma."
-            },
-
-            // Feedbacks adicionales
-            {
-                userId: users[2].id,
-                opinion: "La busqueda funciona bien, aunque me gustaria tener mas opciones para ordenar los resultados."
-            },
-            {
-                userId: users[5].id,
-                opinion: "Espero que se sumen mas empresas de Villa Mercedes."
-            },
-            {
-                userId: users[8].id,
-                opinion: "Me parece interesante que el proyecto este enfocado inicialmente en San Luis."
-            },
-            {
-                userId: users[10].id,
-                opinion: "Una buena herramienta para centralizar las oportunidades laborales de la provincia."
             }
         ]
     })

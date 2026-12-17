@@ -219,5 +219,14 @@ export const usersApi = {
             method:'GET'
         })
         return handleResponse(res)
+    },
+
+    updateDescription: async (data:{description:string}) => {
+        const res = await fetch(`${url}/me/bio`, {
+            method: 'PATCH',
+            body: JSON.stringify(data)
+        })
+
+        return handleResponse(res)
     }
 }

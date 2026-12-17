@@ -70,6 +70,10 @@ export const userRepo = {
             data,
             where: { id }
         })
+    },
+
+    updateDescriptionById: async (id:number, description:string) => {
+        await prisma.user.update({data:{description}, where:{id}})
     }
 
 }

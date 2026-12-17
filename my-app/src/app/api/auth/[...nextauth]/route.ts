@@ -82,10 +82,26 @@ export const authOptions: AuthOptions = {
           })
 
           if (!dbUser) {
+            const baseUsername = (user.name || user.email!.split("@")[0])
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .replace(/\s+/g, "")
+              .toLowerCase()
+
+            let username = baseUsername
+            let counter = 1
+
+            while (await prisma.user.findUnique({
+              where: { username }
+            })) {
+              username = `${baseUsername}${counter}`
+              counter++
+            }
+
             dbUser = await prisma.user.create({
               data: {
                 email: user.email!,
-                username: user.email!,
+                username,
                 password: "",
                 role: "common",
                 isActive: true,

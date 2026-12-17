@@ -12,6 +12,7 @@ import { useSession } from "next-auth/react"
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import styles from './EditProfilePage.module.css'
+import ChangeDescriptionForm from "@/components/user/profile/edit/ChangeDescription"
 
 export type EditAction =
     | 'username'
@@ -22,6 +23,7 @@ export type EditAction =
     | 'delete'
     | 'cv'
     | 'pic'
+    | 'description'
     | null
 
 const EditProfilePage = () => {
@@ -41,14 +43,16 @@ const EditProfilePage = () => {
             return
         }
 
-        if (data?.user.name !== username) {
+        if (data?.user.name?.toLowerCase() !== routeUsername.toLowerCase()) {
             router.replace('/')
         }
     }, [status, data, username, router])
 
+    const routeUsername = decodeURIComponent(String(username))
+
     const isAuthorized =
         status === 'authenticated' &&
-        data?.user.name === username
+        data?.user.name?.toLowerCase() === routeUsername.toLowerCase()
 
     if (status === 'loading' || !isAuthorized) {
         return null
@@ -170,6 +174,23 @@ const EditProfilePage = () => {
                         />
                     ) : (
                         <button onClick={() => setAction('cv')}>
+                            Cambiar
+                        </button>
+                    )}
+                </div>
+
+                <div className={styles.option}>
+                    <span>Agregar/Cambiar descripcion</span>
+                    {action === 'description' ? (
+                        <ChangeDescriptionForm
+                            setServerError={setServerError}
+                            setSending={setSending}
+                            sending={sending}
+                            setMessage={setMessage}
+                            setAction={setAction}
+                        />
+                    ) : (
+                        <button onClick={() => setAction('description')}>
                             Cambiar
                         </button>
                     )}

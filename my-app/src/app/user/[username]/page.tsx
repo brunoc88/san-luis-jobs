@@ -63,6 +63,7 @@ const UserProfilePage = () => {
     }
 
     if (serverError) return <ServerErrorPage message={serverError.message} />
+
     return (
         <main className={styles.profile}>
             {basicInfo && (
@@ -84,9 +85,8 @@ const UserProfilePage = () => {
                                         className={styles.settingsButton}
                                         aria-label="Editar cuenta"
                                         title="Editar cuenta"
-                                        onClick={()=>router.push(`/user/${username}/edit`)}
+                                        onClick={() => router.push(`/user/${username}/edit`)}
                                     >
-
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
                                             <path
                                                 d="M9.7 2.5h4.6l.6 2.1a7.8 7.8 0 0 1 1.5.9l2.1-.6 2.3 4-1.5 1.6a7.5 7.5 0 0 1 0 1.8l1.5 1.6-2.3 4-2.1-.6a7.8 7.8 0 0 1-1.5.9l-.6 2.1H9.7l-.6-2.1a7.8 7.8 0 0 1-1.5-.9l-2.1.6-2.3-4 1.5-1.6a7.5 7.5 0 0 1 0-1.8L3.2 8.9l2.3-4 2.1.6a7.8 7.8 0 0 1 1.5-.9l.6-2.1Z"
@@ -104,12 +104,11 @@ const UserProfilePage = () => {
                                                 strokeWidth="1.5"
                                             />
                                         </svg>
-
                                     </button>
                                 )}
                             </div>
 
-                            {isPublic && (
+                            {(isPublic || me) && (
                                 <>
                                     {basicInfo.email && (
                                         <p className={styles.email}>

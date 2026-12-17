@@ -15,6 +15,8 @@ deleteMany → no falla por no encontrar registros.
 update / delete de un registro específico → sí puede dar P2025 si no existe.
 
 V2:
+    - REGISTRO DE CUENTAS:
+        - AGREGARLE AL MODEL USER DOS ATRIBUTOS DE QUE ACEPTA LOS TERMINMOS
     - MOVER MAIL SERVICE A controllers
         - ubicaciones:
             - suspendJob

@@ -344,5 +344,12 @@ export const rateLimitConfig = {
       limit: 5,
       windowMs: 60 * 60 * 1000
     }
+  },
+
+  updateBio: {
+    user: {
+      limit: 5,
+      windowMs: 60 * 60 * 1000
+    }
   }
 }
