@@ -133,7 +133,7 @@ const NavBar = ({ children }: { children: React.ReactNode }) => {
                                                 </Link>
                                             }
 
-                                            <Link href="/admin/accounts" onClick={() => setSidebarOpen(false)}>
+                                            <Link href="/admin/rules" onClick={() => setSidebarOpen(false)}>
                                                 Reglas
                                             </Link>
 
@@ -149,10 +149,6 @@ const NavBar = ({ children }: { children: React.ReactNode }) => {
 
                             <Link href="/policies" onClick={() => setSidebarOpen(false)}>
                                 Políticas del sitio
-                            </Link>
-
-                            <Link href="/admin/accounts" onClick={() => setSidebarOpen(false)}>
-                                Términos y condiciones
                             </Link>
                             
                             <Link href="/contact" onClick={() => setSidebarOpen(false)}>

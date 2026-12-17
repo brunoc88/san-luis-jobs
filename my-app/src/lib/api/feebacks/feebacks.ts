@@ -31,4 +31,12 @@ export const feedbackApi = {
 
         return await handleResponse(res)
     },
+
+    sendFeedback: async (data:{opinion:string}) =>{
+        const res = await fetch(`${url}`,{
+            method:'POST',
+            body:JSON.stringify(data)
+        })
+        return await handleResponse(res)
+    }
 }
