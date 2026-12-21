@@ -199,21 +199,21 @@ el desarrollo.
 
 ### Página principal
 
-![Página principal de San Luis Jobs](doc/screenshots/home.png)
+![Página principal de San Luis Jobs](my-app/doc/screenshots/home.png)
 
 ### Detalle de una oferta laboral
 
-![Detalle de una oferta laboral](doc/screenshots/job-detail.png)
+![Detalle de una oferta laboral](my-app/doc/screenshots/job-detail.png)
 
 ### Inicio de sesión
 
-![Inicio de sesión de San Luis Jobs](doc/screenshots/login.png)
+![Inicio de sesión de San Luis Jobs](my-app/doc/screenshots/login.png)
 
 ### Menú de navegación
 
-![Menú de navegación](doc/screenshots/navigation-menu.png)
+![Menú de navegación](my-app/doc/screenshots/navigation-menu.png)
 
 ### Administración de cuentas
 
 ![Panel de administración de
-cuentas](doc/screenshots/admin-accounts.png)
+cuentas](my-app/doc/screenshots/admin-accounts.png)
