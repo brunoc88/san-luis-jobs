@@ -1,60 +1,16 @@
-Objetivos
+AHORA:
+    - ORGANIZAR DOCUMENTACION
 
-     
-   ## Política de privacidad — revisión pendiente antes del lanzamiento
+PENDIENTE:
+    
+    - CAMBIAR LAS CREDENCIALES EN:
+        GOOGLEOAUTH, CLOUDINARY, APPPASSWORD
 
-- [ ] Revisar legalmente la Política de privacidad según la legislación argentina de protección de datos personales.
-- [ ] Definir plazos y criterios de conservación de datos de cuentas desactivadas o suspendidas.
-- [ ] Definir el procedimiento para solicitudes excepcionales de eliminación de datos personales.
-- [ ] Revisar las condiciones de tratamiento de datos de Neon, Cloudinary, Google OAuth y el proveedor de correo electrónico.
-- [ ] Verificar dónde se almacenan y procesan los datos y posibles transferencias internacionales.
-- [ ] Revisar los permisos de acceso y descarga de los CV.
-- [ ] Informar claramente sobre la visibilidad del correo electrónico al configurar un perfil público.
-- [ ] Verificar que el texto coincida con el funcionamiento real de la aplicación.
-- [ ] Definir el correo oficial de contacto y la fecha de vigencia de la política.
-- [ ] Realizar una revisión legal final antes de publicar.
+    - EN CONTACTOS PONER EL EMAIL DEL PROYECTO
+    
+    - DEPLOY PROYECTO
 
-
-     DESPUES:
-            
-
-                         
-    URGENTE: SOLUCIONAR EL PROBLEMA DE EMAIL SLJOBS  
-        - CAMBIAR LAS CREDENCIALES DE CLOUDINARY & APP PASSWORD
-        - GOOGLEOAUTH
-        - MODIFICAR UX CONTACT CUANDO TENGAMOS EL EMAIL
-                   
-        
-    FINAL:
-        IMPORTANTE: VAMOS A MODIFICAR LA DOCUMENTACION:
-            VAMOS A HACER TODO EL HILO EN UN SOLO DOCUMENTACION.
-            POR EJEMPLO: 
-                - CREAR UN USUARIO / 
-                    BACKEND:(CONTROLLER/SERVICE/REPO)
-                    FRONTEND: UX
-            
-        - REVIDAR DOCUMENTACION
-        - DOCUMENTAR O REDOCUMENTAR
-
-
-FRONTEND:
-
-    IMPORTANTE: 
-        SE MODIFICO GETJOBDETAILSBYID
-        HUBO MODIFICACIONES EN MENSAJES DE REQUIEREACTIVEUSERBYID & REQUIEREACTIVEJOBBYID\
-        SE MODIFICO SERVICE SUSPENDJOB(NO PERMITIA SUSPENDER SI EL AUTOR ESTABA INACTIVO O SUSPENDIDO)
-        SE MODIFICO QUE SI SE ALCANZO EL LIMITE DE APLICANTES Y SE VOLVIA A INGRESAR UNO NUEVO LA PUBLICACION
-        PASABA DE FINISH A ACTIVE
-        SE MODIFICO EL GERJOBS EN SERVICE (Prisma.JobOrderByWithRelationInput[])
-        SE MODIFICO JOBQUERYSCHEMA
-        SE MODIFICO TODO EL HILO DE GETALLACTIVELOCATIONS (A LA HORA DE VER EL INDEX SINO ESTABAS LOGUEADO TIRABA 401
-            SE DECIDIO VOLVERLO UN ENDPOINT PUBLICO YA QUE NO AFECTA EN NADA
-        )
-        SE MODIFICO GETALLACTIVECOMPLAINTS(SERVICE/REPO: ESTO ES PARA QUE EL ADMIN SOLO VEA QUEJAS DE USUARIOS COMUNES Y LOS SUPERADMIN PUEDAN VER TANTO QUEJAS DE ADMINS COMO USUARIOS COMUNES)
-        SE MODICO EL NextAuth POR SI EL USUARIO SE REGISTRA POR GOOGLE DARLE UNA IMAGEN DEFAULT (NOS TIRABA 429 PORQUE LLAMABA A GOOGLE)
-
-
-            
+    - PONER LINKS EN .ENV & README
     
         
 

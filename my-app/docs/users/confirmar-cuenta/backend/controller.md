@@ -9,14 +9,22 @@ Su responsabilidad es recibir el token de verificación enviado por correo elect
 ## Flujo de ejecución
 
 1. Se recibe una solicitud HTTP con el token incluido como parámetro de consulta.
-2. Se extrae el valor del parámetro `token` desde la URL.
-3. Se ejecuta `requireToken` para validar el token recibido.
-4. Si el token no supera las validaciones, se genera una excepción que será procesada por el manejador de errores.
-5. Si el token es válido, se obtiene la información asociada al mismo.
-6. Se invoca `userService.confirmAccount` utilizando los datos devueltos por la validación.
-7. El servicio activa la cuenta del usuario.
-8. El token de verificación es eliminado para impedir reutilizaciones futuras.
-9. Se responde con HTTP `200 OK`.
+2. Se obtiene la dirección IP del cliente mediante `getClientIp`.
+3. Si no es posible identificar la dirección IP:
+   - Se retorna un error.
+   - Se responde con código HTTP `400 Bad Request`.
+4. Se ejecuta el `rateLimiter`utilizando la IP del cliente y la configuración correspondiente a la confirmacion de cuenta.
+5. Si se supera el límite de peticiones:
+   - Se retorna el mensaje `"Demasiados intentos. Intente nuevamente más tarde."`.
+   - Se responde con código HTTP `429 Too Many Requests`.
+6. Se extrae el valor del parámetro `token` desde la URL.
+7. Se ejecuta `requireToken` para validar el token recibido.
+8. Si el token no supera las validaciones, se genera una excepción que será procesada por el manejador de errores.
+9. Si el token es válido, se obtiene la información asociada al mismo.
+10. Se invoca `userService.confirmAccount` utilizando los datos devueltos por la validación.
+11. El servicio activa la cuenta del usuario.
+12. El token de verificación es eliminado para impedir reutilizaciones futuras.
+13. Se responde con HTTP `200 OK`.
 
 ## Recepción del token
 
@@ -105,6 +113,8 @@ son delegadas a `errorHandler`, encargado de generar respuestas HTTP consistente
 ### Route Handler
 
 - Recibir el token desde la URL.
+- Obtener el ip del cliente.
+- Aplicar rate-limit.
 - Delegar la validación del token.
 - Orquestar la activación de la cuenta.
 - Devolver la respuesta HTTP correspondiente.
