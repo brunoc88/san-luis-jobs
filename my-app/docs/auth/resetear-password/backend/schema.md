@@ -1,39 +1,3 @@
-# Documentación - Esquemas de validación (Zod)
-
-## Objetivo
-
-Los esquemas de validación definen la estructura y las reglas que deben
-cumplir los datos recibidos por los endpoints de autenticación
-relacionados con la recuperación de contraseña.
-
-Su objetivo es validar la información antes de que llegue a la lógica de
-negocio.
-
-------------------------------------------------------------------------
-
-# `passwordRecoverySchema`
-
-## Utilizado por
-
-`POST /api/auth/forgot-password`
-
-## Campos
-
-### `email`
-
-Debe cumplir las siguientes condiciones:
-
--   Ser una cadena de texto.
--   Tener un formato de correo electrónico válido.
--   No estar vacío.
-
-### Mensajes de error
-
--   `email invalido`
--   `debe ingresar un email`
-
-------------------------------------------------------------------------
-
 # `newPasswordSchema`
 
 ## Utilizado por
