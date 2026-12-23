@@ -6,6 +6,18 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY!,
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
+export async function testCloudinaryConnection() {
+    try {
+        const result = await cloudinary.api.ping()
+
+        console.log("CLOUDINARY PING:", result)
+
+        return result
+    } catch (error) {
+        console.error("CLOUDINARY PING ERROR:", error)
+        throw error
+    }
+}
 
 export type UploadResult = {
   url: string
