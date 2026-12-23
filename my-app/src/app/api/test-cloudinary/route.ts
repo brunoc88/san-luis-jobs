@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server"
-import { testCloudinaryConnection } from "@/lib/cloudinary.v2"
+import { testCloudinaryUpload } from "@/lib/cloudinary.v2"
 
 export const GET = async () => {
     try {
-        const result = await testCloudinaryConnection()
+        const result = await testCloudinaryUpload()
 
         return NextResponse.json({ ok: true, result })
     } catch {

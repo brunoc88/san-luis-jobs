@@ -19,6 +19,36 @@ export async function testCloudinaryConnection() {
     }
 }
 
+export async function testCloudinaryUpload() {
+    const buffer = Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7V8AAAAASUVORK5CYII=",
+        "base64"
+    )
+
+    return new Promise((resolve, reject) => {
+        cloudinary.uploader.upload_stream(
+            {
+                folder: "users",
+                resource_type: "image",
+                public_id: "connection-test",
+                overwrite: true,
+            },
+            (error, result) => {
+                if (error || !result) {
+                    console.error("UPLOAD TEST ERROR:", error)
+                    return reject(error)
+                }
+
+                resolve({
+                    success: true,
+                    publicId: result.public_id,
+                    url: result.secure_url,
+                })
+            }
+        ).end(buffer)
+    })
+}
+
 export type UploadResult = {
   url: string
   publicId: string
