@@ -35,7 +35,6 @@ export const PATCH = async (req: Request) => {
         await userService.uploadPicProfile(userId, rawImageFile)
         return NextResponse.json({ ok: true }, { status: 200 })
     } catch (error) {
-        console.log('error controller:', error)
         return errorHandler(error)
     }
 }

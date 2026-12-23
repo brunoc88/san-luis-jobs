@@ -7,46 +7,53 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
 export async function testCloudinaryConnection() {
-    try {
-        const result = await cloudinary.api.ping()
+  try {
+    const result = await cloudinary.api.ping()
 
-        console.log("CLOUDINARY PING:", result)
+    console.log("CLOUDINARY PING:", result)
 
-        return result
-    } catch (error) {
-        console.error("CLOUDINARY PING ERROR:", error)
-        throw error
-    }
+    return result
+  } catch (error) {
+    console.error("CLOUDINARY PING ERROR:", error)
+    throw error
+  }
 }
 
 export async function testCloudinaryUpload() {
-    const buffer = Buffer.from(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7V8AAAAASUVORK5CYII=",
-        "base64"
-    )
+  const buffer = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7V8AAAAASUVORK5CYII=",
+    "base64"
+  )
 
-    return new Promise((resolve, reject) => {
-        cloudinary.uploader.upload_stream(
-            {
-                folder: "users",
-                resource_type: "image",
-                public_id: "connection-test",
-                overwrite: true,
-            },
-            (error, result) => {
-                if (error || !result) {
-                    console.error("UPLOAD TEST ERROR:", error)
-                    return reject(error)
-                }
+  return new Promise((resolve, reject) => {
+    cloudinary.uploader.upload_stream(
+      {
+        folder: "users",
+        resource_type: "image",
+        public_id: "connection-test",
+        overwrite: true,
+      },
+      (error, result) => {
+        if (error || !result) {
+          console.error("CLOUDINARY ERROR:", {
+            message: error?.message,
+            http_code: error?.http_code,
+            name: error?.name,
+            error: error?.error,
+            response: error?.response,
+            headers: error?.response?.headers,
+          })
 
-                resolve({
-                    success: true,
-                    publicId: result.public_id,
-                    url: result.secure_url,
-                })
-            }
-        ).end(buffer)
-    })
+          return reject(error ?? new Error("Cloudinary upload failed"))
+        }
+
+        resolve({
+          url: result.secure_url,
+          publicId: result.public_id,
+        })
+      }
+    ).end(buffer)
+  })
 }
 
 export type UploadResult = {
@@ -86,7 +93,7 @@ export async function uploadFile(
     apiSecretExists: !!process.env.CLOUDINARY_API_SECRET,
     apiKeyLength: process.env.CLOUDINARY_API_KEY?.length,
     apiSecretLength: process.env.CLOUDINARY_API_SECRET?.length,
-})
+  })
 
   return new Promise((resolve, reject) => {
     cloudinary.uploader.upload_stream(
