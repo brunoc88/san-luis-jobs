@@ -47,7 +47,12 @@ export async function uploadFile(
       },
       (error, result) => {
         if (error || !result) {
-          console.error("CLOUDINARY UPLOAD ERROR:", error)
+          console.error("CLOUDINARY ERROR:", {
+            message: error?.message,
+            http_code: error?.http_code,
+            name: error?.name,
+            error: error?.error,
+          })
           return reject(error ?? new Error('Cloudinary upload failed'))
         }
 
