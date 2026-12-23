@@ -6,9 +6,6 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY!,
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
-console.log('cloud_name', process.env.CLOUDINARY_CLOUD_NAME!)
-console.log('api key', process.env.CLOUDINARY_API_KEY!)
-console.log('api_secret', process.env.CLOUDINARY_API_SECRET!)
 
 export type UploadResult = {
   url: string
@@ -40,6 +37,14 @@ export async function uploadFile(
   const publicId = options.resourceType === "raw"
     ? file.name
     : undefined
+
+  console.log("CLOUDINARY CONFIG:", {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+    apiKeyExists: !!process.env.CLOUDINARY_API_KEY,
+    apiSecretExists: !!process.env.CLOUDINARY_API_SECRET,
+    apiKeyLength: process.env.CLOUDINARY_API_KEY?.length,
+    apiSecretLength: process.env.CLOUDINARY_API_SECRET?.length,
+})
 
   return new Promise((resolve, reject) => {
     cloudinary.uploader.upload_stream(
