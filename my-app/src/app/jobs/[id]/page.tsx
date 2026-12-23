@@ -53,7 +53,13 @@ const JobInfoPage = () => {
     useEffect(() => {
         if (status === 'authenticated') {
             setAuthenticated(true)
-            setRole(data?.user?.role)
+            const userRole = data?.user?.role
+
+            if (userRole && Object.values(UserRole).includes(userRole as UserRole)) {
+                setRole(userRole as UserRole)
+            } else {
+                setRole(undefined)
+            }
             setIsAuth(true)
         }
         const loadJobInfo = async () => {
