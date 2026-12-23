@@ -1,12 +1,28 @@
-import {ZodTypeAny, infer as zInfer } from "zod"
+import { ZodTypeAny, infer as zInfer } from "zod"
 
-export const validateRequest = async <S extends ZodTypeAny>(req:Request, schema:S) => {
+type ValidationResult<T> =
+    | {
+        ok: false
+        error: Record<string, string[] | undefined>
+        status: number
+    }
+    | {
+        ok: true
+        data: T
+    }
+    
+export const validateRequest = async <S extends ZodTypeAny>(
+    req: Request,
+    schema: S
+): Promise<ValidationResult<zInfer<S>>> => {
+
     const data = await req.json()
 
     const parsed = schema.safeParse(data)
-    if(!parsed.success) {
+
+    if (!parsed.success) {
         return {
-            ok:false,
+            ok: false,
             error: parsed.error.flatten().fieldErrors,
             status: 400
         }
@@ -16,5 +32,4 @@ export const validateRequest = async <S extends ZodTypeAny>(req:Request, schema:
         ok: true,
         data: parsed.data
     }
-
 }
