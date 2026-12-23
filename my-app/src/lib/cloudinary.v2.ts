@@ -2,7 +2,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import { BadRequestError } from './errors/appError'
 
 cloudinary.config({
-  cloudinary_url: process.env.CLOUDINARY_URL
+  url: process.env.CLOUDINARY_URL
 })
 
 export async function testCloudinaryConnection() {
