@@ -242,12 +242,6 @@ const ResetPasswordPage = () => {
                         )}
                     </div>
 
-                    {errorServer && (
-                        <p className={styles.resetServerError} role="alert">
-                            {errorServer.message}
-                        </p>
-                    )}
-
                     <button
                         className={styles.resetButton}
                         type="submit"
