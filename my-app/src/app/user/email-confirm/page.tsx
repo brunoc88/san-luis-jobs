@@ -1,13 +1,13 @@
 'use client'
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { usersApi } from "@/lib/api/users/users"
 import { useSession } from "next-auth/react"
 import styles from "./confirm.module.css"
 
 
-const ConfirmNewEmailPage = () => {
+const ConfirmNewEmailPageContent = () => {
     const searchParams = useSearchParams()
     const token = searchParams.get("token")
     const router = useRouter()
@@ -120,6 +120,14 @@ const ConfirmNewEmailPage = () => {
 
             </section>
         </main>
+    )
+}
+
+const ConfirmNewEmailPage = () => {
+    return (
+        <Suspense fallback={<p>Verificando tu cuenta...</p>}>
+            <ConfirmNewEmailPageContent />
+        </Suspense>
     )
 }
 
