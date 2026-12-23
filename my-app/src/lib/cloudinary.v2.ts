@@ -2,58 +2,10 @@ import { v2 as cloudinary } from 'cloudinary'
 import { BadRequestError } from './errors/appError'
 
 cloudinary.config({
-  url: process.env.CLOUDINARY_URL
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
+  api_key: process.env.CLOUDINARY_API_KEY!,
+  api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
-
-export async function testCloudinaryConnection() {
-  try {
-    const result = await cloudinary.api.ping()
-
-    console.log("CLOUDINARY PING:", result)
-
-    return result
-  } catch (error) {
-    console.error("CLOUDINARY PING ERROR:", error)
-    throw error
-  }
-}
-
-export async function testCloudinaryUpload() {
-  const buffer = Buffer.from(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7V8AAAAASUVORK5CYII=",
-    "base64"
-  )
-
-  return new Promise((resolve, reject) => {
-    cloudinary.uploader.upload_stream(
-      {
-        folder: "users",
-        resource_type: "image",
-        public_id: "connection-test",
-        overwrite: true,
-      },
-      (error, result) => {
-        if (error || !result) {
-          console.error("CLOUDINARY ERROR:", {
-            message: error?.message,
-            http_code: error?.http_code,
-            name: error?.name,
-            error: error?.error,
-            response: error?.response,
-            headers: error?.response?.headers,
-          })
-
-          return reject(error ?? new Error("Cloudinary upload failed"))
-        }
-
-        resolve({
-          url: result.secure_url,
-          publicId: result.public_id,
-        })
-      }
-    ).end(buffer)
-  })
-}
 
 export type UploadResult = {
   url: string
