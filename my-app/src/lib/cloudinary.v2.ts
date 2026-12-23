@@ -6,6 +6,9 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY!,
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
+console.log('cloud_name', process.env.CLOUDINARY_CLOUD_NAME!)
+console.log('api key', process.env.CLOUDINARY_API_KEY!)
+console.log('api_secret', process.env.CLOUDINARY_API_SECRET!)
 
 export type UploadResult = {
   url: string
