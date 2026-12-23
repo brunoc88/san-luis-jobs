@@ -166,7 +166,11 @@ export const jobService = {
 
         const thisJob = await jobRepo.findJobById(job.id)
 
-        let author = await userRepo.findById(job.autorId)
+        const author = await userRepo.findById(job.autorId)
+
+        if (!author?.email) {
+            throw new NotFoundError("No se encontró el correo del autor de la publicación.")
+        }
 
         if (thisJob?.applicationLimit) {
             const count = await applicationRepo.count(job.id)
