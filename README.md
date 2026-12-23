@@ -188,9 +188,3 @@ de solicitudes y situaciones.
 Se utilizan variables de entorno específicas para el entorno de testing,
 manteniendo separada la configuración de pruebas de la utilizada durante
 el desarrollo.
-
-## Enlaces
-
--   **Aplicación:** Próximamente.
--   **Repositorio:** [San Luis Jobs en
-    GitHub](PEGAR_URL_DEL_REPOSITORIO).

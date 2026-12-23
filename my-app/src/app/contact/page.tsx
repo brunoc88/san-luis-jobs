@@ -1,7 +1,7 @@
 
 import styles from "./ContactPage.module.css"
 
-const CONTACT_EMAIL = "REEMPLAZAR_POR_CORREO_REAL"
+const CONTACT_EMAIL = "sanluisjobs@gmail.com"
 
 const ContactPage = () => {
     return (
