@@ -3,7 +3,7 @@
 
 import { authApi } from "@/lib/api/auth/auth"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { newPasswordSchema } from "@/lib/schemas/auth/password.recovery.schema"
@@ -16,7 +16,7 @@ type ResetPasswordForm = {
     token: string
 }
 
-const ResetPasswordPage = () => {
+const ResetPasswordPageContent = () => {
     const searchParams = useSearchParams()
     const token = searchParams.get("token")
     const router = useRouter()
@@ -252,6 +252,14 @@ const ResetPasswordPage = () => {
                 </form>
             </section>
         </main>
+    )
+}
+
+const ResetPasswordPage = () => {
+    return (
+        <Suspense fallback={<p>Verificando enlace...</p>}>
+            <ResetPasswordPageContent />
+        </Suspense>
     )
 }
 
