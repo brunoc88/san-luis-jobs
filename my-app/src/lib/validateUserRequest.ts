@@ -1,6 +1,7 @@
 import { ValidationResult } from "@/types/user/user.validateRequest.type"
 
 import userRegisterSchema from "./schemas/user/user.registerSchema"
+import { RegisterUserInput } from "@/types/user/user.register.type"
 
 const validateUserRequest = (formData: FormData): ValidationResult => {
 
@@ -37,9 +38,14 @@ const validateUserRequest = (formData: FormData): ValidationResult => {
 
     const { password2, ...userData } = parsed.data
 
+    const normalizedUserData: RegisterUserInput = {
+        ...userData,
+        description: userData.description ?? null
+    }
+
     return {
         ok: true,
-        data: userData,
+        data: normalizedUserData,
         file,
         cvFile
     }
