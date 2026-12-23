@@ -6,15 +6,20 @@ export const GET = async () => {
         const result = await testCloudinaryUpload()
 
         return NextResponse.json({ ok: true, result })
-    } catch (error){
-        console.error("TEST CLOUDINARY ERROR:", error)
+    }  catch (error) {
+    console.error(
+        "TEST CLOUDINARY ERROR:",
+        JSON.stringify(error, Object.getOwnPropertyNames(error), 2)
+    )
 
-        return NextResponse.json(
-            {
-                ok: false,
-                error: error instanceof Error ? error.message : String(error),
-            },
-            { status: 500 }
-        )
-    }
+    return NextResponse.json(
+        {
+            ok: false,
+            error: JSON.parse(
+                JSON.stringify(error, Object.getOwnPropertyNames(error))
+            ),
+        },
+        { status: 500 }
+    )
+}
 }
