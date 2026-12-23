@@ -47,7 +47,7 @@ export const authOptions: AuthOptions = {
         if (!user) return null
 
         return {
-          id: user.id,
+          id: String(user.id),
           email: user.email,
           name: user.username,
           role: user.role,
