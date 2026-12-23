@@ -29,8 +29,11 @@ export const POST = async (req: Request, { params }: { params: Promise<{ id: str
                 { status: 429 }
             )
         }
-        
-        await jobService.reportJob(userId, jobId, validate.data)
+
+        await jobService.reportJob(userId, jobId, {
+            ...validate.data,
+            explanation: validate.data.explanation ?? null
+        })
         return NextResponse.json({ ok: true }, { status: 201 })
 
     } catch (error) {
