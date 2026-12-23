@@ -425,15 +425,19 @@ export const userService = {
 
         // Eliminamos la imagen anterior después de actualizar la DB.
         if (userData.picPublicId) {
-            await deleteFile(userData.picPublicId, "image")
+            try {
+                await deleteFile(userData.picPublicId, "image")
+            } catch (e) {
+                console.error("No se pudo borrar la imagen anterior:", e)
+            }
         }
     },
 
-    checkAccountState: async (id:number) => {
+    checkAccountState: async (id: number) => {
         const user = await userRepo.findById(id)
 
-        if(!user) throw new NotFoundError()
-        
+        if (!user) throw new NotFoundError()
+
         return {
             id: user.id,
             username: user.username,
@@ -446,7 +450,7 @@ export const userService = {
         }
     },
 
-    changeDescription: async (id:number, description: string) =>{
+    changeDescription: async (id: number, description: string) => {
         const user = await requireActiveUserById(id)
 
         await userRepo.updateDescriptionById(user.id, description)
