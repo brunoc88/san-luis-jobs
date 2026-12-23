@@ -45,3 +45,5 @@ export const JobRegisterSchema = z.object({
     .int("La ubicación es inválida.")
     .positive("La ubicación es inválida.")
 });
+
+export type JobRegisterInput = z.infer<typeof JobRegisterSchema>

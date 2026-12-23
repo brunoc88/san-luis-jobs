@@ -12,6 +12,7 @@ import { ComplaintReason, JobState, Prisma } from "@prisma/client"
 import { applicationRepo } from "@/repositories/application.repository"
 import { complaintRepo } from "@/repositories/complaint.repository"
 import { JobQueryDto } from "@/lib/schemas/job/job.query.schema"
+import { JobRegisterInput } from "@/lib/schemas/job/job.register.schema"
 
 export const jobService = {
     create: async (userId: number, data: CreateJobDto): Promise<number> => {
@@ -422,10 +423,13 @@ export const jobService = {
         }
     },
 
-    editJob: async (id: number, jobId: number, data: EditJobDto) => {
+    editJob: async (
+        id: number,
+        jobId: number,
+        data: JobRegisterInput
+    ) => {
 
         const user = await requireActiveUserById(id)
-
         const job = await requireActiveJobById(jobId)
 
         if (user.id !== job.autorId) {
@@ -434,17 +438,15 @@ export const jobService = {
 
         const jobApplicants = await applicationRepo.count(job.id)
 
-
         if (
             job.state === JobState.active &&
             data.applicationLimit !== undefined &&
-            data?.applicationLimit <= jobApplicants
+            data.applicationLimit <= jobApplicants
         ) {
             throw new BadRequestError(
                 "El límite de postulantes no puede ser menor o igual a la cantidad de postulantes actuales."
             )
         }
-
 
         const newState =
             job.state === JobState.finished &&
@@ -459,6 +461,5 @@ export const jobService = {
             applicationLimit: data.applicationLimit ?? null,
             salary: data.salary ?? null
         })
-
     }
 }
