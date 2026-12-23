@@ -1,8 +1,5 @@
 AHORA:
     - ARREGLAR:
-        - AGREGAR FRONT_URL EN:
-            - VERCEL
-            - GITHUB README
 
         - CREACION DE CUENTA
             - NO ME DEJA SUBIR FOTOS/CV
@@ -15,10 +12,8 @@ AHORA:
         GOOGLEOAUTH, APPPASSWORD: problemas con reconocimiento de email
         CLOUDINARY, VERCEL, NEON USAN SANLUISJOB@GMAIL.COM
 
-    - EN CONTACTOS PONER EL EMAIL DEL PROYECTO
     
 
-    - PONER LINKS EN .ENV & README
     
 DESPUES:
     - ORGANIZAR DOCUMENTACION
