@@ -15,15 +15,24 @@ import { JobQueryDto } from "@/lib/schemas/job/job.query.schema"
 import { JobRegisterInput } from "@/lib/schemas/job/job.register.schema"
 
 export const jobService = {
-    create: async (userId: number, data: CreateJobDto): Promise<number> => {
+    create: async (
+        userId: number,
+        data: JobRegisterInput
+    ): Promise<number> => {
+
         const user = await requireActiveUserById(userId)
 
         await requireActiveLocationById(data.locationId)
 
-        const { ...rest } = data
-        const jobToCreate = { ...rest, userId: user.id }
+        const jobToCreate = {
+            ...data,
+            salary: data.salary ?? null,
+            applicationLimit: data.applicationLimit ?? null,
+            userId: user.id
+        }
 
         const job = await jobRepo.create(jobToCreate)
+
         return job.id
     },
 
