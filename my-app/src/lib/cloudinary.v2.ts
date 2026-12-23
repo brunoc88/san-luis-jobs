@@ -2,10 +2,9 @@ import { v2 as cloudinary } from 'cloudinary'
 import { BadRequestError } from './errors/appError'
 
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME!,
-  api_key: process.env.CLOUDINARY_API_KEY!,
-  api_secret: process.env.CLOUDINARY_API_SECRET!,
+  cloudinary_url: process.env.CLOUDINARY_URL
 })
+
 export async function testCloudinaryConnection() {
   try {
     const result = await cloudinary.api.ping()
