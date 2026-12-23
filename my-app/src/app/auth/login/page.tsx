@@ -5,12 +5,12 @@ import LoginSchema from "@/lib/schemas/auth/login.schema"
 import { AuthorizeInput } from '@/types/auth/user.auth.types'
 import { signIn } from "next-auth/react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import styles from "./login.module.css"
 import Link from 'next/link'
 import GuestOnly from '@/components/auth/GuestOnly'
 
-const LoginPage = () => {
+const LoginPageContent = () => {
     const [loginError, setLoginError] = useState<string>("")
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -121,4 +121,13 @@ const LoginPage = () => {
     )
 }
 
+const LoginPage = () => {
+    return (
+        <Suspense fallback={<p>Cargando...</p>}>
+            <LoginPageContent />
+        </Suspense>
+    )
+}
+
 export default LoginPage
+
