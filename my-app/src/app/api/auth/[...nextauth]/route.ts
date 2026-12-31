@@ -79,6 +79,10 @@ export const authOptions: AuthOptions = {
             where: { email: user.email! }
           })
 
+          if (dbUser && !dbUser.isActive) {
+            return false
+          }
+
           if (!dbUser) {
             const baseUsername = (user.name || user.email!.split("@")[0])
               .normalize("NFD")
