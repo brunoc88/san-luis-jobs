@@ -63,6 +63,21 @@ export const authOptions: AuthOptions = {
   ],
 
   callbacks: {
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        const dbUser = await prisma.user.findUnique({
+          where: { email: user.email! },
+          select: { isActive: true }
+        })
+
+        if (dbUser && !dbUser.isActive) {
+          return false
+        }
+      }
+
+      return true
+    },
+
     async jwt({ token, user, account, trigger, session }) {
       if (user) {
         if (account?.provider === "credentials") {
@@ -78,10 +93,6 @@ export const authOptions: AuthOptions = {
           let dbUser = await prisma.user.findUnique({
             where: { email: user.email! }
           })
-
-          if (dbUser && !dbUser.isActive) {
-            return false
-          }
 
           if (!dbUser) {
             const baseUsername = (user.name || user.email!.split("@")[0])
