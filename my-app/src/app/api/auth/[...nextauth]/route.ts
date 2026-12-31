@@ -1,3 +1,4 @@
+
 import LoginSchema from "@/lib/schemas/auth/login.schema"
 import NextAuth, { type AuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
@@ -7,8 +8,6 @@ import { prisma } from "@/lib/prisma"
 import { getClientIp } from "@/lib/rate-limit/getClientIp"
 import { rateLimiter } from "@/lib/rate-limit/rateLimiter"
 import { rateLimitConfig } from "@/lib/rate-limit/rateLimitConfig"
-
-
 
 export const authOptions: AuthOptions = {
   providers: [
@@ -64,7 +63,6 @@ export const authOptions: AuthOptions = {
   ],
 
   callbacks: {
-
     async jwt({ token, user, account, trigger, session }) {
       if (user) {
         if (account?.provider === "credentials") {
@@ -117,6 +115,14 @@ export const authOptions: AuthOptions = {
           token.visibility = dbUser.visibility
           token.pic = dbUser.pic
         }
+
+        // Método de autenticación
+        if (
+          account?.provider === "credentials" ||
+          account?.provider === "google"
+        ) {
+          token.authMethod = account.provider
+        }
       }
 
       if (trigger === "update") {
@@ -151,12 +157,13 @@ export const authOptions: AuthOptions = {
 
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id as string
-        session.user.email = token.email as string
-        session.user.name = token.name as string
-        session.user.role = token.role as string
-        session.user.visibility = token.visibility as boolean
-        session.user.pic = token.pic as string
+        session.user.id = token.id
+        session.user.email = token.email
+        session.user.name = token.name
+        session.user.role = token.role
+        session.user.visibility = token.visibility
+        session.user.pic = token.pic
+        session.user.authMethod = token.authMethod
       }
 
       return session

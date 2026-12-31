@@ -228,5 +228,13 @@ export const usersApi = {
         })
 
         return handleResponse(res)
-    }
+    },
+
+    deactivateMyAccount2: async () => {
+        const res = await fetch(`${url}/me/deactivate2`, {
+            method: 'PATCH'
+        })
+
+        return handleResponse(res)
+    },
 }

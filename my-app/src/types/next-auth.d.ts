@@ -9,6 +9,7 @@ declare module "next-auth" {
       role?: string | null
       visibility: boolean
       pic: string
+      authMethod: "credentials" | "google" | undefined
     }
   }
 
@@ -29,5 +30,6 @@ declare module "next-auth/jwt" {
     role?: string | null
     visibility: boolean
     pic: string
+    authMethod?: "credentials" | "google"
   }
 }

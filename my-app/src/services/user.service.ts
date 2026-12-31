@@ -454,5 +454,19 @@ export const userService = {
         const user = await requireActiveUserById(id)
 
         await userRepo.updateDescriptionById(user.id, description)
+    },
+
+    deactivateMyGoogleAccount: async (id: number, authMethod: 'credentials' | 'google' | undefined) => {
+        const user = await requireActiveUserById(id)
+        if (authMethod !== 'google') throw new ForbiddenError()
+
+        const userData = await userRepo.findById(user.id)
+        if (!userData) throw new NotFoundError()
+
+        await jobRepo.deactivateAllMyJobsById(userData.id)
+
+        await jobRepo.deleteAllMySavedJobsById(userData.id)
+
+        await userRepo.deactivateMyAccountById(userData.id)
     }
 }
